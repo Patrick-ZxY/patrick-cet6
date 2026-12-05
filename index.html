@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>CET-6 极限速背交互自测（2024–2026 真题精编）</title>
+<style>
+:root {
+  --bg: #F7F7F5;
+  --surface: #FFFFFF;
+  --surface-soft: #FAFBFD;
+  --border: #E5E7EB;
+  --border-strong: #CBD5E1;
+  --ink: #18181B;
+  --ink-2: #52525B;
+  --ink-3: #8A94A6;
+  --navy: #1E3A5F;
+  --navy-soft: #EEF3F9;
+  --amber: #9A3412;
+  --amber-soft: #FEF4EA;
+  --amber-border: #F2CFA8;
+  --green: #166534;
+  --green-soft: #ECFDF3;
+  --red: #991B1B;
+  --red-soft: #FEF2F2;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 64px;
+  max-width: 100%;
+  overflow-x: clip;
+}
+button, input, select {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+/* ==================== TOP BAR ==================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(247, 247, 245, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+.countdown {
+  font-size: 11.5px;
+  color: var(--amber);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 3px;
+  background: #ECEEEB;
+  padding: 3px;
+  border-radius: 8px;
+}
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--navy);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.progress-pill {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.progress-pill strong { color: var(--navy); }
+
+/* Mobile Bottom Nav (Hidden on Desktop) */
+.bottom-nav { display: none; }
+
+/* ==================== MAIN CONTAINER ==================== */
+.container {
+  max-width: 920px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+}
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ==================== CONTROLS ==================== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.seg {
+  display: inline-flex;
+  background: #ECEEEB;
+  padding: 3px;
+  border-radius: 8px;
+  gap: 2px;
+}
+.seg button {
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  padding: 5.5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.seg button.active {
+  background: var(--surface);
+  color: var(--navy);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+.pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pill:hover { border-color: var(--border-strong); }
+.pill.active {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-color: var(--navy);
+  font-weight: 500;
+}
+
+.btn-primary {
+  border: none;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7.5px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary:hover { opacity: 0.92; }
+.btn-outline {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  padding: 6.5px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-outline:hover { background: var(--surface-soft); }
+.btn-ghost {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  padding: 4.5px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--border-strong); color: var(--ink); }
+
+.spk-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink-2);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  flex-shrink: 0;
+  transition: border-color 0.12s, color 0.12s;
+}
+.spk-btn:hover { border-color: var(--navy); color: var(--navy); }
+.spk-btn.speaking { background: var(--navy-soft); border-color: var(--navy); color: var(--navy); }
+
+.search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.search-input {
+  flex: 1;
+  min-width: 180px;
+  max-width: 300px;
+  padding: 6.5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+}
+.search-input:focus { border-color: var(--navy); }
+
+/* ==================== CARDS ==================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 16px;
+}
+.card-compact { padding: 16px 20px; }
+
+/* ==================== ESSAY ==================== */
+.drill-nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.select-box {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.essay-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.essay-meta h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.essay-meta .hint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.essay-body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.92;
+  color: #14181F;
+}
+.essay-body p {
+  margin-bottom: 15px;
+  text-indent: 1.6em;
+}
+.essay-body p:last-child { margin-bottom: 0; }
+
+.e-blank {
+  font-family: "PingFang SC", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--amber);
+  border-bottom: 1.8px solid #C26D2D;
+  padding: 0 3px 1px;
+  white-space: nowrap;
+}
+.e-fill {
+  color: var(--amber);
+  font-weight: 600;
+  border-bottom: 1.5px dashed var(--amber-border);
+  cursor: pointer;
+}
+.e-fill.masked {
+  color: transparent;
+  background: #F4E9DD;
+  border-radius: 4px;
+  border-bottom: 1.5px solid #D9B08C;
+  user-select: none;
+  padding: 1px 4px;
+}
+.cloze {
+  display: inline;
+  background: #E4E9F0;
+  color: transparent;
+  border-radius: 4px;
+  padding: 1px 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s, color 0.15s;
+  border-bottom: 1.5px solid #B6C2D1;
+}
+.cloze:hover { background: #D7E0EC; }
+.cloze.revealed {
+  background: var(--navy-soft);
+  color: var(--navy);
+  font-weight: 600;
+  border-bottom-color: transparent;
+}
+.essay-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sub-drawer {
+  margin-top: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  display: none;
+}
+.sub-drawer.open { display: block; }
+.sub-drawer p { margin-bottom: 7px; }
+.sub-drawer p:last-child { margin-bottom: 0; }
+.sub-drawer code {
+  font-family: Georgia, serif;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* ==================== LIST CARDS ==================== */
+.list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.v-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  transition: border-color 0.15s;
+}
+.v-item:hover { border-color: var(--border-strong); }
+.v-item.done { opacity: 0.56; background: #FAFAFA; }
+.chk-btn {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #CBD5E1;
+  background: var(--surface);
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.v-item.done .chk-btn {
+  background: var(--green);
+  border-color: var(--green);
+  color: #FFFFFF;
+}
+.v-main { flex: 1; min-width: 0; }
+.v-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.v-word {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  word-break: break-word;
+}
+.v-pos {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.v-tag {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-3);
+  background: #F1F5F9;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.v-mask-box {
+  margin-top: 7px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  background: #F2F4F7;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+.v-mask-box:hover { background: #E9EEF4; }
+.v-mask-box .hidden-hint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.v-mask-box.open {
+  background: var(--surface-soft);
+  border: 1px solid #EAEFF5;
+}
+.v-cn {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.v-colloc {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+/* ==================== FLASHCARD ==================== */
+.flash-wrap {
+  max-width: 560px;
+  margin: 12px auto 0;
+}
+.flash-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+.bar-track {
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--navy);
+  transition: width 0.25s;
+}
+.flash-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 36px 26px;
+  text-align: center;
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+.flash-spk {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.flash-word {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.4px;
+  word-break: break-word;
+}
+.flash-pos {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--ink-3);
+  margin-top: 4px;
+  font-size: 14px;
+}
+.flash-reveal {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  display: none;
+}
+.flash-reveal.show { display: block; }
+.flash-cn {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.flash-ex {
+  font-size: 13.8px;
+  color: var(--ink-2);
+  margin-top: 6px;
+}
+.flash-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.btn-again {
+  padding: 12px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--amber-border);
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-know {
+  padding: 12px 10px;
+  border-radius: 9px;
+  border: 1px solid #BBF7D0;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.flash-subbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.kbd-hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 10px;
+}
+.touch-hint {
+  display: none;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 10px;
+}
+kbd {
+  font-family: "SF Mono", monospace;
+  font-size: 11px;
+  background: #ECEEEB;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--ink-2);
+}
+
+/* ==================== SYNONYM QUIZ (ALL 4 MEANINGS REVEALED!) ==================== */
+.quiz-card {
+  max-width: 650px;
+  margin: 10px auto 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 26px;
+}
+.quiz-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+.quiz-prompt-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.quiz-prompt {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.35;
+}
+.quiz-opts {
+  display: grid;
+  gap: 9px;
+}
+.quiz-opt {
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 9px;
+  font-size: 14.5px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  transition: border-color 0.12s, background 0.12s;
+  width: 100%;
+}
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--navy);
+  background: var(--surface-soft);
+}
+.quiz-opt:disabled { cursor: default; }
+.quiz-opt .num {
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  background: #F1F5F9;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.quiz-opt-body {
+  flex: 1;
+  min-width: 0;
+}
+.quiz-opt-main {
+  font-weight: 500;
+  line-height: 1.4;
+}
+.quiz-opt-explain {
+  display: none;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(0,0,0,0.08);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.quiz-opt.answered .quiz-opt-explain { display: block; }
+.quiz-opt-explain strong { color: var(--ink); font-weight: 600; }
+.quiz-opt-pair {
+  color: var(--ink-3);
+  margin-left: 6px;
+  font-family: Georgia, serif;
+}
+
+.quiz-opt.correct {
+  border-color: #86EFAC;
+  background: var(--green-soft);
+}
+.quiz-opt.correct .num {
+  background: var(--green);
+  color: #FFFFFF;
+}
+.quiz-opt.correct .quiz-opt-main {
+  color: var(--green);
+  font-weight: 700;
+}
+.quiz-opt.correct .quiz-opt-explain { color: #14532D; }
+.quiz-opt.correct .quiz-opt-explain strong { color: #14532D; }
+
+.quiz-opt.wrong {
+  border-color: #FECACA;
+  background: var(--red-soft);
+}
+.quiz-opt.wrong .num {
+  background: var(--red);
+  color: #FFFFFF;
+}
+.quiz-opt.wrong .quiz-opt-main {
+  color: var(--red);
+  font-weight: 600;
+}
+.quiz-opt.muted-after {
+  background: #FAFBFD;
+  border-color: #E5E7EB;
+}
+
+.quiz-feedback {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.quiz-feedback.show { display: flex; }
+
+/* ==================== TRANSLATION TYPING ==================== */
+.type-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  outline: none;
+  margin-top: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.type-input:focus { border-color: var(--navy); }
+.type-hint-box {
+  margin-top: 8px;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 13.5px;
+  color: var(--navy);
+  background: var(--navy-soft);
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: none;
+}
+.type-hint-box.show { display: block; }
+.type-res {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: none;
+}
+.type-res.ok { display: block; background: var(--green-soft); color: var(--green); border: 1px solid #BBF7D0; }
+.type-res.bad { display: block; background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+/* ==================== TRAPS & TACTICS ==================== */
+.trap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.trap-item {
+  padding: 9px 0;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 13.8px;
+}
+.trap-item:last-child { border-bottom: none; }
+
+.tactic-step-row {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #F1F5F9;
+  align-items: baseline;
+}
+.tactic-step-row:last-child { border-bottom: none; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  background: #18181B;
+  color: #FFFFFF;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s;
+  z-index: 90;
+  white-space: nowrap;
+}
+.toast.show { opacity: 0.94; transform: translateX(-50%) translateY(0); }
+
+/* ==================== MOBILE RESPONSIVE (<= 720px) ==================== */
+@media (max-width: 720px) {
+  body {
+    font-size: 14.5px;
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  /* Sleek 1-row topbar; hide desktop tabs */
+  .topbar-inner {
+    padding: 9px 14px;
+    gap: 8px;
+  }
+  .topbar .tabs { display: none; }
+  .brand-title { font-size: 14.5px; }
+  .countdown { font-size: 11px; padding: 1.5px 7px; }
+  .progress-pill { font-size: 12px; gap: 6px; }
+  .progress-pill .prog-label { display: none; }
+
+  /* Native Bottom Tab Bar */
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 5px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .bnav-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .bnav-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .bnav-btn.active {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .container {
+    margin-top: 12px;
+    padding: 0 12px;
+    max-width: 100%;
+  }
+
+  /* Full-width stacked controls & horizontal swipe pills */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 12px;
+    min-width: 0;
+  }
+  .seg {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+  }
+  .seg button {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12.5px;
+    padding: 7px 5px;
+    text-align: center;
+  }
+  .pills {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .pills::-webkit-scrollbar { display: none; }
+  .pill { font-size: 12.5px; padding: 5.5px 11px; }
+
+  .search-row { gap: 6px; }
+  .search-input { max-width: none; font-size: 16px; padding: 8px 11px; }
+  .select-box { font-size: 15px; padding: 9px 10px; }
+
+  .card {
+    padding: 16px 14px;
+    border-radius: 10px;
+  }
+  .card-compact { padding: 14px 14px; }
+
+  .essay-meta {
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .essay-meta h2 { font-size: 15px; }
+  .essay-body {
+    font-size: 15.5px;
+    line-height: 1.85;
+  }
+  .essay-body p {
+    margin-bottom: 12px;
+    text-indent: 1.2em;
+  }
+  .e-blank { font-size: 13px; white-space: normal; }
+  .essay-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .essay-footer > div {
+    display: flex;
+    gap: 8px;
+  }
+  .essay-footer button {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  /* Single column lists + bigger touch checkboxes */
+  .list-grid, .trap-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .v-item { padding: 12px 12px; gap: 10px; }
+  .chk-btn {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    font-size: 13px;
+  }
+  .v-mask-box { padding: 9px 11px; }
+
+  /* Flashcard & Quiz mobile polish */
+  .flash-wrap { margin-top: 4px; }
+  .flash-card {
+    padding: 30px 18px;
+    min-height: 225px;
+  }
+  .flash-word { font-size: 26px; }
+  .flash-cn { font-size: 18px; }
+  .flash-actions button { padding: 13px 8px; font-size: 14px; }
+
+  .quiz-card {
+    margin-top: 4px;
+    padding: 16px 14px;
+  }
+  .quiz-prompt { font-size: 19px; }
+  .quiz-opt { padding: 12px 12px; font-size: 14px; }
+  .quiz-feedback {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .quiz-feedback button { width: 100%; padding: 10px; }
+
+  /* Tactics stack vertically on mobile */
+  .tactic-step-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding: 8px 0;
+  }
+
+  .kbd-hint { display: none; }
+  .touch-hint { display: block; }
+  .toast { bottom: calc(74px + env(safe-area-inset-bottom)); }
+}
+@media (hover: none) {
+  .kbd-hint { display: none; }
+  .touch-hint { display: block; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-title">CET-6 速背自测</span>
+      <span class="countdown" id="countdown">距 12.12</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="essay">作文背诵</button>
+      <button class="tab-btn" data-tab="vocab">高频词</button>
+      <button class="tab-btn" data-tab="syn">同义替换</button>
+      <button class="tab-btn" data-tab="trans">翻译词块</button>
+      <button class="tab-btn" data-tab="tactics">考场焚诀</button>
+    </nav>
+    <div class="progress-pill">
+      <span><span class="prog-label">已掌握 </span><strong id="globalDone">0</strong>/<span id="globalTotal">164</span></span>
+      <button class="btn-ghost" id="resetBtn" title="清空已掌握记录">重置</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: 作文背诵 ==================== -->
+  <section id="tab-essay" class="panel active">
+    <div class="toolbar">
+      <div class="seg" id="essayTplSeg">
+        <button class="active" data-tpl="pos">模板一 · 正向 (14/15)</button>
+        <button data-tpl="ai">模板二 · 辩证 (防AI)</button>
+      </div>
+      <div class="seg" id="essayModeSeg">
+        <button class="active" data-mode="read">完整通读</button>
+        <button data-mode="cloze">挖空默背</button>
+        <button data-mode="drill">15套套写</button>
+      </div>
+    </div>
+
+    <div id="essayDrillBar" style="display:none;">
+      <div class="drill-nav">
+        <button class="btn-outline" id="prevPromptBtn" aria-label="上一套">‹</button>
+        <select id="promptSelect" class="select-box"></select>
+        <button class="btn-outline" id="nextPromptBtn" aria-label="下一套">›</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="essay-meta">
+        <h2 id="essayHeading">模板一 · 万能正向版</h2>
+        <span class="hint" id="essayHint">通读即可，仅 3 处填空</span>
+      </div>
+
+      <div class="essay-body" id="essayBody"></div>
+
+      <div class="essay-footer">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="essayActionsLeft">
+          <button class="btn-outline" id="toggleCnBtn">显示中文对照</button>
+          <button class="btn-outline" id="togglePhraseBtn">4 组万能短语</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="essayActionsRight"></div>
+      </div>
+
+      <div class="sub-drawer" id="essayCnDrawer"></div>
+      <div class="sub-drawer" id="essayPhraseDrawer">
+        <p><strong>学业 · 自律 · 求职：</strong><code>by resisting distractions to polish core skills and join internships</code> → <code>sharpen practical competence and stay focused</code>（抵制干扰打磨技能与实习 → 提升能力、保持专注）</p>
+        <p><strong>AI · 数字 · 社媒：</strong><code>by verifying online sources and using AI to sort routine data</code> → <code>boost efficiency without losing original insight</code>（核实信源并用 AI 处理杂务 → 提效且不丢独立见解）</p>
+        <p><strong>文化 · 责任 · 国家：</strong><code>by exploring time-honored traditions and volunteering in communities</code> → <code>find deep roots and turn talent into public value</code>（探寻传统并参与社区志愿 → 找到根脉、创造公共价值）</p>
+        <p><strong>自然 · 生态 · 生活：</strong><code>by taking walks in local parks and adopting low-carbon habits</code> → <code>relieve urban stress and protect shared green spaces</code>（公园散步并践行低碳 → 缓解压力、守护绿地）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 高频 76 词 ==================== -->
+  <section id="tab-vocab" class="panel">
+    <div class="toolbar">
+      <div class="pills" id="vocabGroupPills"></div>
+      <div class="seg" id="vocabModeSeg">
+        <button class="active" data-mode="list">列表遮罩</button>
+        <button data-mode="card">单卡速刷</button>
+      </div>
+    </div>
+
+    <div id="vocabListToolbar" class="search-row">
+      <input type="search" id="vocabSearch" class="search-input" placeholder="搜索单词或中文（如 curb / 缓解）" />
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <label style="font-size:12.5px; color:var(--ink-2); display:flex; align-items:center; gap:4px; cursor:pointer;">
+          <input type="checkbox" id="vocabOnlyTodo" /> 仅未掌握
+        </label>
+        <button class="btn-ghost" id="vocabDirBtn">模式：看英遮中</button>
+        <button class="btn-ghost" id="vocabRevealAllBtn">全部展开</button>
+      </div>
+    </div>
+
+    <div id="vocabListView" class="list-grid"></div>
+    <div id="vocabCardView" class="flash-wrap" style="display:none;"></div>
+  </section>
+
+  <!-- ==================== TAB 3: 同义替换 46 组 ==================== -->
+  <section id="tab-syn" class="panel">
+    <div class="toolbar">
+      <div class="seg" id="synModeSeg">
+        <button class="active" data-mode="list">对照遮罩</button>
+        <button data-mode="quiz">四选一速测</button>
+        <button data-mode="traps">熟词僻义暗坑</button>
+      </div>
+      <div id="synRightTools" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <label style="font-size:12.5px; color:var(--ink-2); display:flex; align-items:center; gap:4px; cursor:pointer;">
+          <input type="checkbox" id="synOnlyTodo" /> 仅未掌握
+        </label>
+        <button class="btn-ghost" id="synRevealAllBtn">全部展开</button>
+      </div>
+    </div>
+
+    <div id="synListView" class="list-grid"></div>
+    <div id="synQuizView" style="display:none;"></div>
+    <div id="synTrapsView" style="display:none;">
+      <div class="trap-grid">
+        <div class="card card-compact">
+          <h3 style="font-size:15px; color:var(--amber); margin-bottom:10px;">阅读高频「熟词僻义」暗坑（2024–2026 实考）</h3>
+          <div class="trap-item"><strong>climate</strong> ≠ 气候 → <strong>氛围</strong>（<em>safety climate</em> = 安全氛围，24.06 题眼）</div>
+          <div class="trap-item"><strong>novel</strong> ≠ 小说 → <strong>新颖的</strong>（<em>in novel ways</em>，24.06 正确选项）</div>
+          <div class="trap-item"><strong>address</strong> ≠ 地址 → <strong>解决、应对</strong>（<em>address problems</em>，25.12）</div>
+          <div class="trap-item"><strong>dismiss</strong> ≠ 解雇 → <strong>轻视、驳回观点</strong>（多套作者态度题）</div>
+          <div class="trap-item"><strong>yield</strong> ≠ 屈服 → <strong>产量、产生效益</strong>（<em>improve the yield</em>，26.06）</div>
+        </div>
+        <div class="card card-compact">
+          <h3 style="font-size:15px; color:var(--navy); margin-bottom:10px;">数字、比例与隐性否定陷阱（仔细阅读排错）</h3>
+          <div class="trap-item"><strong>two-thirds (67%)</strong> = <em>most</em>；但 <strong>two in five (40%)</strong> ≠ <em>most</em>（26.06 经典坑！）</div>
+          <div class="trap-item"><strong>scores of</strong> = 数十（<em>score = 20</em>，对应 <em>decades</em>，26.06）</div>
+          <div class="trap-item"><strong>a couple of</strong> = 两个/几个；<strong>a handful of</strong> = 极少数</div>
+          <div class="trap-item"><strong>hardly / rarely / fail to / little</strong> = 隐性否定，听到立刻反向排除</div>
+          <div class="trap-item"><strong>more than / the most</strong>：原文没做比较，选项突然加比较级多为错项</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: 翻译 42 词块 ==================== -->
+  <section id="tab-trans" class="panel">
+    <div class="toolbar">
+      <div class="pills" id="transCatPills"></div>
+      <div class="seg" id="transModeSeg">
+        <button class="active" data-mode="list">遮英速记</button>
+        <button data-mode="type">拼写默写</button>
+        <button data-mode="frames">6大句型</button>
+      </div>
+    </div>
+
+    <div id="transListBar" style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; font-size:12.5px; color:var(--ink-3);">
+      <label style="color:var(--ink-2); display:flex; align-items:center; gap:4px; cursor:pointer;">
+        <input type="checkbox" id="transOnlyTodo" /> 仅看未掌握
+      </label>
+      <button class="btn-ghost" id="transRevealAllBtn">全部展开</button>
+    </div>
+
+    <div id="transListView" class="list-grid"></div>
+    <div id="transTypeView" style="display:none;"></div>
+    <div id="transFramesView" style="display:none;"></div>
+  </section>
+
+  <!-- ==================== TAB 5: 考场焚诀 ==================== -->
+  <section id="tab-tactics" class="panel">
+    <div class="toolbar">
+      <div class="pills" id="tacticsPills"></div>
+    </div>
+    <div id="tacticsView"></div>
+  </section>
+
+</main>
+
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="bottom-nav" aria-label="主导航">
+  <button class="bnav-btn active" data-tab="essay">
+    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    <span>作文</span>
+  </button>
+  <button class="bnav-btn" data-tab="vocab">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+    <span>高频词</span>
+  </button>
+  <button class="bnav-btn" data-tab="syn">
+    <svg viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+    <span>同义</span>
+  </button>
+  <button class="bnav-btn" data-tab="trans">
+    <svg viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+    <span>翻译</span>
+  </button>
+  <button class="bnav-btn" data-tab="tactics">
+    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    <span>焚诀</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== UTILITIES: SPEECH (NATURAL HUMAN VOICE) & TOAST ====================
+const NOVELTY_VOICES = /(albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)/i;
+const PREFERRED_VOICES = [
+  /siri.*en/i,
+  /ava.*enhanced|ava.*premium|zoe.*enhanced|zoe.*premium|allison|evan/i,
+  /microsoft (aria|jenny|guy|sonia|ryan).*natural/i,
+  /google us english/i,
+  /google uk english/i,
+  /^samantha/i,
+  /^daniel/i,
+  /^alex$/i,
+  /^karen/i,
+  /^moira/i,
+  /^tessa/i,
+  /^serena/i,
+  /^nicky/i,
+  /^aaron/i,
+  /^ava/i,
+  /^zoe/i
+];
+
+let cachedEnVoice = null;
+function pickBestEnglishVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+  const enVoices = voices.filter(v => /^en[-_]/i.test(v.lang) && !NOVELTY_VOICES.test(v.name));
+  for (const pat of PREFERRED_VOICES) {
+    const hit = enVoices.find(v => pat.test(v.name));
+    if (hit) return (cachedEnVoice = hit);
+  }
+  const us = enVoices.find(v => /^en[-_]US/i.test(v.lang));
+  return (cachedEnVoice = us || enVoices[0] || null);
+}
+if ("speechSynthesis" in window) {
+  pickBestEnglishVoice();
+  window.speechSynthesis.onvoiceschanged = () => { cachedEnVoice = null; pickBestEnglishVoice(); };
+}
+
+let activeSpeakBtn = null;
+function stopSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (activeSpeakBtn) {
+    activeSpeakBtn.classList.remove("speaking");
+    if (activeSpeakBtn.dataset.idleLabel) activeSpeakBtn.textContent = activeSpeakBtn.dataset.idleLabel;
+    activeSpeakBtn = null;
+  }
+}
+
+function speak(text, btn) {
+  if (!("speechSynthesis" in window)) { showToast("当前浏览器暂不支持语音朗读"); return; }
+  // Clicking the currently speaking button toggles stop
+  if (btn && activeSpeakBtn === btn && window.speechSynthesis.speaking) {
+    stopSpeech();
+    return;
+  }
+  stopSpeech();
+  const clean = text.replace(/\.\.\./g, " ").replace(/\/.*$/, "").replace(/\(.*?\)/g, "").trim();
+  if (!clean) return;
+  const u = new SpeechSynthesisUtterance(clean);
+  const voice = cachedEnVoice || pickBestEnglishVoice();
+  if (voice) {
+    u.voice = voice;
+    u.lang = voice.lang;
+  } else {
+    u.lang = "en-US";
+  }
+  u.rate = 0.94;
+  u.pitch = 1.0;
+  if (btn) {
+    activeSpeakBtn = btn;
+    btn.classList.add("speaking");
+    if (btn.dataset.stopLabel) btn.textContent = btn.dataset.stopLabel;
+    const reset = () => {
+      if (activeSpeakBtn === btn) activeSpeakBtn = null;
+      btn.classList.remove("speaking");
+      if (btn.dataset.idleLabel) btn.textContent = btn.dataset.idleLabel;
+    };
+    u.onend = reset;
+    u.onerror = reset;
+  }
+  window.speechSynthesis.speak(u);
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+// ==================== DATA ====================
+const ESSAYS = {
+  pos: {
+    title: "模板一 · 万能正向版（覆盖 14 / 15 套真题）",
+    cn: [
+      "<strong>第一段：</strong>照抄首句。无可否认，[① 主题词] 在个人成长和社会进步中都扮演重要角色。这一共识背后的原因与实践价值值得探讨。",
+      "<strong>第二段：</strong>首先，[①] 赋予个人在多变世界所需的内在力量与扎实能力。例如，通过 [② 小动作]，人们可以 [③ 好处] 而不是盲目漂泊。此外，从社会视角看，践行 [①] 营造积极氛围、凝聚人心并推动长远发展。<strong>只有当</strong>更多人把意识化为日常行动，社会<strong>才能</strong>充满活力与希望。",
+      "<strong>第三段：</strong>总之，[①] 绝非空洞口号，而是通向更美好未来的实用指南针。因此，<strong>正是时候让我们采取</strong>积极行动——从日常小习惯做起——带来真正改变。"
+    ],
+    readHtml: `
+      <p><span class="e-blank">照抄给定首句</span>. There is no denying that <span class="e-blank">① 主题词</span> plays a vital role in both personal growth and social progress. The reasons and practical value behind this consensus are worth exploring.</p>
+      <p>First and foremost, <span class="e-blank">① 主题词</span> equips individuals with the inner strength and solid competence needed in an ever-changing world. For instance, by <span class="e-blank">② 日常小动作</span>, people can <span class="e-blank">③ 直接好处</span> rather than drifting aimlessly. Moreover, from a broader societal perspective, practicing <span class="e-blank">① 主题词</span> fosters a positive atmosphere that unites people and drives lasting development. Only when more individuals turn this awareness into concrete daily actions can our society remain dynamic and hopeful.</p>
+      <p>In conclusion, <span class="e-blank">① 主题词</span> is by no means an empty slogan, but a practical compass for a brighter future. Therefore, it is high time that we took proactive steps—starting from small daily habits—to make a real difference.</p>
+    `,
+    clozeHtml: `
+      <p><span class="e-blank">照抄首句</span>. <span class="cloze">There is no denying that</span> <span class="e-blank">① 主题词</span> <span class="cloze">plays a vital role in</span> both personal growth and social progress. The reasons and practical value <span class="cloze">behind this consensus are worth exploring</span>.</p>
+      <p>First and foremost, <span class="e-blank">① 主题词</span> <span class="cloze">equips individuals with</span> the inner strength and solid competence needed <span class="cloze">in an ever-changing world</span>. For instance, by <span class="e-blank">② 小动作</span>, people can <span class="e-blank">③ 好处</span> <span class="cloze">rather than drifting aimlessly</span>. Moreover, <span class="cloze">from a broader societal perspective</span>, practicing <span class="e-blank">① 主题词</span> <span class="cloze">fosters a positive atmosphere</span> that unites people and drives lasting development. <span class="cloze">Only when</span> more individuals turn this awareness into concrete daily actions <span class="cloze">can our society remain dynamic and hopeful</span>.</p>
+      <p>In conclusion, <span class="e-blank">① 主题词</span> <span class="cloze">is by no means an empty slogan</span>, but a practical compass for a brighter future. Therefore, <span class="cloze">it is high time that we took</span> proactive steps—starting from small daily habits—<span class="cloze">to make a real difference</span>.</p>
+    `
+  },
+  ai: {
+    title: "模板二 · 负面担忧辩证版（防 AI / 隐忧题跑题）",
+    cn: [
+      "<strong>第一段：</strong>照抄首句。这种担忧可以理解，因为盲目过度依赖 [① 新事物] 确实可能削弱独立思考。但若明智使用，它能成为助力而非威胁。",
+      "<strong>第二段：</strong>一方面，[①] 擅长处理重复性杂务，把人类解放出来专注于更高阶的想象力与创造力。例如，通过 [② 合理动作]，人们可以 [③ 正向收益] 且不丢失自身判断。另一方面，守住清晰边界至关重要：技术应辅助人类努力，而非取代好奇心与批判性思考。<strong>只有当</strong>我们驾驭工具而非被其控制时，我们<strong>才能</strong>享受它真正的益处。",
+      "<strong>第三段：</strong>总之，[①] 伤害还是造福我们，不取决于工具本身，而取决于使用者的智慧。因此，<strong>正是时候让我们采取</strong>平衡举措——保持开放又自律——拥抱更智慧的未来。"
+    ],
+    readHtml: `
+      <p><span class="e-blank">照抄给定首句</span>. Such concern is understandable, as blind over-reliance on <span class="e-blank">① 新事物</span> may indeed weaken independent thinking. However, when used wisely, it can serve as a helpful tool rather than a threat.</p>
+      <p>On the one hand, <span class="e-blank">① 新事物</span> excels at handling repetitive routines, freeing humans to focus on higher-level imagination and creativity. For instance, by <span class="e-blank">② 合理动作</span>, people can <span class="e-blank">③ 正向收益</span> without losing their own judgment. On the other hand, keeping a clear boundary is essential: technology should assist human effort instead of replacing our curiosity and critical thinking. Only when we master the tool rather than being controlled by it can we enjoy its true benefits.</p>
+      <p>In conclusion, whether <span class="e-blank">① 新事物</span> harms or benefits us depends not on the tool itself, but on the wisdom of its users. Therefore, it is high time that we took balanced steps—staying open-minded yet self-disciplined—to embrace a smarter future.</p>
+    `,
+    clozeHtml: `
+      <p><span class="e-blank">照抄首句</span>. <span class="cloze">Such concern is understandable</span>, as <span class="cloze">blind over-reliance on</span> <span class="e-blank">① 新事物</span> may indeed weaken independent thinking. However, <span class="cloze">when used wisely</span>, it can serve as a helpful tool <span class="cloze">rather than a threat</span>.</p>
+      <p>On the one hand, <span class="e-blank">① 新事物</span> <span class="cloze">excels at handling repetitive routines</span>, <span class="cloze">freeing humans to focus on</span> higher-level imagination and creativity. For instance, by <span class="e-blank">② 合理动作</span>, people can <span class="e-blank">③ 正向收益</span> <span class="cloze">without losing their own judgment</span>. On the other hand, <span class="cloze">keeping a clear boundary is essential</span>: technology should assist human effort <span class="cloze">instead of replacing our curiosity and critical thinking</span>. <span class="cloze">Only when</span> we master the tool rather than being controlled by it <span class="cloze">can we enjoy its true benefits</span>.</p>
+      <p>In conclusion, <span class="cloze">whether it harms or benefits us depends not on the tool itself</span>, but on the wisdom of its users. Therefore, <span class="cloze">it is high time that we took</span> balanced steps—staying open-minded yet self-disciplined—to embrace a smarter future.</p>
+    `
+  }
+};
+
+const PROMPTS_15 = [
+  { id: "26.06-1", label: "2026.06 第1套 · 全球化与传统文化自信", tpl: "pos",
+    first: "Faced with growing globalization, students realize that a deep understanding of traditional Chinese culture helps cultivate cultural confidence.",
+    s1: "understanding traditional culture", s2: "reading classic poetry and exploring time-honored festivals", s3: "discover their cultural roots and gain lasting pride" },
+  { id: "26.06-2", label: "2026.06 第2套 · 城市化与热爱自然", tpl: "pos",
+    first: "With the trend of urbanization, it is vitally important for city residents to develop a stronger love for nature.",
+    s1: "cherishing and protecting nature", s2: "taking walks in neighborhood parks and adopting low-carbon habits", s3: "relieve urban stress and protect shared green spaces" },
+  { id: "26.06-3", label: "2026.06 第3套 · 增强年轻人责任感", tpl: "pos",
+    first: "In an era of rapid social development, it is vitally important to enhance young people's sense of responsibility.",
+    s1: "cultivating a strong sense of responsibility", s2: "finishing academic duties diligently and volunteering in communities", s3: "stay self-disciplined and turn talent into public value" },
+  { id: "25.12-1", label: "2025.12 第1套 · 大学生应对竞争挑战", tpl: "pos",
+    first: "Living in an increasingly competitive world, college students should better prepare themselves to confront various challenges.",
+    s1: "preparing thoroughly for future challenges", s2: "resisting distractions to polish core skills and join internships", s3: "sharpen practical competence and stay calm under pressure" },
+  { id: "25.12-2", label: "2025.12 第2套 · 中国梦与实现自我价值", tpl: "pos",
+    first: "While striving for the Chinese Dream, young people enjoy more opportunities to realize their self-worth.",
+    s1: "aligning personal goals with national progress", s2: "devoting expertise to innovation and grassroots services", s3: "unlock personal potential and create lasting public value" },
+  { id: "25.12-3", label: "2025.12 第3套 · 教师对学生的深远影响", tpl: "pos",
+    first: "It is believed that teachers can exert a profound influence on their students' academic pursuit and personal development.",
+    s1: "valuing the guidance of dedicated teachers", s2: "discussing ideas actively with mentors and applying their methods", s3: "build systematic thinking and ignite a lasting passion for learning" },
+  { id: "25.06-1", label: "2025.06 第1套 · 大学生做好职业准备", tpl: "pos",
+    first: "As requirements for job applications are getting increasingly higher, college students ought to be better prepared for their future career.",
+    s1: "making early career preparations", s2: "mastering specialized courses and gaining hands-on internship experience", s3: "enhance employability and adapt smoothly to the workplace" },
+  { id: "25.06-2", label: "2025.06 第2套 · 正确且负责任使用社交媒体", tpl: "pos",
+    first: "As social media is used more and more extensively, there is a growing awareness of the importance of using it properly and responsibly.",
+    s1: "using social media responsibly", s2: "verifying online sources and limiting meaningless screen time", s3: "avoid misinformation and protect personal privacy" },
+  { id: "25.06-3", label: "2025.06 第3套 · AI 负面影响人类创造力（辩证版）", tpl: "ai",
+    first: "With the increasing application of AI technology, there is a growing concern that it may negatively impact human creativity.",
+    s1: "AI technology", s2: "using AI to sort complex data while drafting core ideas independently", s3: "boost efficiency and spark fresh inspiration" },
+  { id: "24.12-1", label: "2024.12 第1套 · 设定现实目标并坚持不懈（双主语）", tpl: "pos",
+    first: "To increase the likelihood of success, one should set realistic goals and work persistently towards them.",
+    s1: "combining realistic goals with persistence", s2: "breaking ambitious plans into small, measurable daily tasks", s3: "make steady progress and overcome setbacks" },
+  { id: "24.12-2", label: "2024.12 第2套 · 自律在个人成长中的重要性", tpl: "pos",
+    first: "Nowadays, more and more students have realized the importance of self-discipline in their personal growth.",
+    s1: "practicing self-discipline", s2: "resisting short-video temptations to stick to a study schedule", s3: "improve academic efficiency and build strong character" },
+  { id: "24.12-3", label: "2024.12 第3套 · 大学探索各种可能性", tpl: "pos",
+    first: "College provides a great opportunity for students to explore various possibilities and find the right path for themselves.",
+    s1: "exploring diverse possibilities in college", s2: "taking cross-disciplinary courses and joining student clubs", s3: "discover genuine passions and clarify career directions" },
+  { id: "24.06-1", label: "2024.06 第1套 · 数字素养与技能的重要性", tpl: "pos",
+    first: "There is a growing awareness of the importance of digital literacy and skills in today's world.",
+    s1: "cultivating digital literacy and skills", s2: "leveraging online courses and digital tools to process information", s3: "expand knowledge horizons and boost workplace efficiency" },
+  { id: "24.06-2", label: "2024.06 第2套 · 社会实践与学业同等重要（双主语）", tpl: "pos",
+    first: "Nowadays more and more college students have come to realize social practice and academic learning are equally important.",
+    s1: "balancing social practice and academic study", s2: "applying textbook theories in community projects and internships", s3: "deepen understanding and sharpen teamwork competence" },
+  { id: "24.06-3", label: "2024.06 第3套 · 培养自主学习能力", tpl: "pos",
+    first: "Nowadays cultivating independent learning ability is becoming increasingly crucial for personal development.",
+    s1: "cultivating independent learning", s2: "setting self-paced reading plans and solving problems proactively", s3: "build lifelong adaptability and keep pace with the times" }
+];
+
+const VOCAB = [
+  { id:"v1", g:"动词", w:"alleviate", pos:"v.", cn:"缓解，减轻", ex:"alleviate anxiety / poverty (4套选项)" },
+  { id:"v2", g:"动词", w:"aggravate", pos:"v.", cn:"加重，恶化", ex:"aggravate climate crisis (3套选项)" },
+  { id:"v3", g:"动词", w:"boost", pos:"v.", cn:"促进，推动，提高", ex:"boost delivery / efficiency (7/15套)" },
+  { id:"v4", g:"动词", w:"curb", pos:"v.", cn:"遏制，控制", ex:"curb tax avoidance / emissions (26.6)" },
+  { id:"v5", g:"动词", w:"deplete", pos:"v.", cn:"耗尽，枯竭", ex:"deplete vitality / resources (24.6/26.6)" },
+  { id:"v6", g:"动词", w:"bolster", pos:"v.", cn:"支持，加强，巩固", ex:"bolster confidence / growth (选词高频)" },
+  { id:"v7", g:"动词", w:"cultivate", pos:"v.", cn:"培养，养成", ex:"cultivate cultural confidence (26.6)" },
+  { id:"v8", g:"动词", w:"facilitate", pos:"v.", cn:"促进，使便利", ex:"facilitate access to medical care (26.6)" },
+  { id:"v9", g:"动词", w:"hamper", pos:"v.", cn:"妨碍，阻碍", ex:"hamper progress / innovation" },
+  { id:"v10", g:"动词", w:"inhibit", pos:"v.", cn:"抑制，约束", ex:"inhibit growth / creativity (选词真题)" },
+  { id:"v11", g:"动词", w:"safeguard", pos:"v.", cn:"保护，捍卫", ex:"safeguard rights / privacy (25.12/26.6)" },
+  { id:"v12", g:"动词", w:"enact", pos:"v.", cn:"颁布（法律），制定", ex:"enact policies / regulations (选词真题)" },
+  { id:"v13", g:"动词", w:"impose", pos:"v.", cn:"强制推行，征收", ex:"impose a minimum tax rate (26.6)" },
+  { id:"v14", g:"动词", w:"prioritize", pos:"v.", cn:"优先考虑", ex:"prioritize employees' time (24.6)" },
+  { id:"v15", g:"动词", w:"remedy", pos:"v./n.", cn:"补救，纠正；疗法", ex:"remedy the problem (24.6 同义替换)" },
+  { id:"v16", g:"动词", w:"surpass", pos:"v.", cn:"超越，胜过", ex:"surpass expectations (25.12)" },
+  { id:"v17", g:"认知", w:"cognitive", pos:"adj.", cn:"认知的（全勤王）", ex:"cognitive ability / decline (8/15套!)" },
+  { id:"v18", g:"认知", w:"perceive", pos:"v.", cn:"感知，看待，认为", ex:"perceive automation as a threat (25.12)" },
+  { id:"v19", g:"认知", w:"contemplate", pos:"v.", cn:"深思，打算", ex:"contemplate an endeavor (25.12)" },
+  { id:"v20", g:"认知", w:"discern", pos:"v.", cn:"辨别，察觉", ex:"discern the difference (25.12)" },
+  { id:"v21", g:"认知", w:"concede", pos:"v.", cn:"（勉强）承认，让步", ex:"concede the advice is reasonable (25.12)" },
+  { id:"v22", g:"认知", w:"dismiss", pos:"v.", cn:"不予理会，驳回", ex:"dismiss concerns / claims (选词+阅读)" },
+  { id:"v23", g:"认知", w:"disregard", pos:"v.", cn:"漠视，无视", ex:"disregard warnings / rules (25.12)" },
+  { id:"v24", g:"认知", w:"underestimate", pos:"v.", cn:"低估", ex:"underestimate the importance (26.6)" },
+  { id:"v25", g:"认知", w:"correlate", pos:"v.", cn:"相互关联", ex:"be closely correlated to (26.6)" },
+  { id:"v26", g:"认知", w:"assert", pos:"v.", cn:"断言，声称", ex:"assert one's rights / view (26.6)" },
+  { id:"v27", g:"认知", w:"ascertain", pos:"v.", cn:"查明，弄清", ex:"ascertain the cause (26.6 选词)" },
+  { id:"v28", g:"认知", w:"ponder", pos:"v.", cn:"沉思，仔细考虑", ex:"ponder the question (选词)" },
+  { id:"v29", g:"认知", w:"appraise", pos:"v.", cn:"评估，评价", ex:"performance appraisal (24.12 选项)" },
+  { id:"v30", g:"认知", w:"skeptical", pos:"adj.", cn:"持怀疑态度的", ex:"remain skeptical of (态度题常客)" },
+  { id:"v31", g:"认知", w:"obsessive", pos:"adj.", cn:"痴迷的，强迫性的", ex:"obsessive filtering (24.12 整篇)" },
+  { id:"v32", g:"认知", w:"strive", pos:"v.", cn:"努力，奋斗", ex:"strive for / strive to reach (4套)" },
+  { id:"v33", g:"形容词", w:"detrimental", pos:"adj.", cn:"有害的，不利的", ex:"detrimental effects = harm (5/15套!)" },
+  { id:"v34", g:"形容词", w:"conducive", pos:"adj.", cn:"有助于……的", ex:"be conducive to learning (3套选项)" },
+  { id:"v35", g:"形容词", w:"lenient", pos:"adj.", cn:"宽松的，宽大的", ex:"lenient policies (26.6 正确选项!)" },
+  { id:"v36", g:"形容词", w:"acute", pos:"adj.", cn:"严重的，急迫的", ex:"an acute shortage = severe (25.12)" },
+  { id:"v37", g:"形容词", w:"stark", pos:"adj.", cn:"显著的，鲜明的", ex:"a stark decrease = steep (24.6)" },
+  { id:"v38", g:"形容词", w:"absurd", pos:"adj.", cn:"荒谬的，不合理的", ex:"the prices are absurd (3套选项/听力)" },
+  { id:"v39", g:"形容词", w:"mandatory", pos:"adj.", cn:"强制的，法定的", ex:"mandatory guidelines (选词+阅读)" },
+  { id:"v40", g:"形容词", w:"redundant", pos:"adj.", cn:"多余的，冗余的", ex:"avoid redundant tests (25.12)" },
+  { id:"v41", g:"形容词", w:"feasible", pos:"adj.", cn:"可行的，行得通的", ex:"a feasible goal / plan (24.12)" },
+  { id:"v42", g:"形容词", w:"desirable", pos:"adj.", cn:"可取的，值得向往的", ex:"neither practical nor desirable (26.6)" },
+  { id:"v43", g:"形容词", w:"vague", pos:"adj.", cn:"模糊的，含糊的", ex:"criticized as vague (26.6 听力答案)" },
+  { id:"v44", g:"形容词", w:"monotonous", pos:"adj.", cn:"单调乏味的", ex:"sound monotonous (26.6 听力答案)" },
+  { id:"v45", g:"形容词", w:"hostile", pos:"adj.", cn:"敌对的，充满敌意的", ex:"insecure and hostile (3套选项)" },
+  { id:"v46", g:"形容词", w:"novel", pos:"adj.", cn:"新颖的（熟词僻义）", ex:"in novel ways (24.6 正确选项)" },
+  { id:"v47", g:"形容词", w:"chronic", pos:"adj.", cn:"慢性的，长期的", ex:"chronic diseases / stress (5/15套)" },
+  { id:"v48", g:"形容词", w:"formidable", pos:"adj.", cn:"艰巨的，令人敬畏的", ex:"a formidable challenge (选词高频)" },
+  { id:"v49", g:"名词", w:"intervention", pos:"n.", cn:"干预，介入", ex:"without human intervention (5/15套)" },
+  { id:"v50", g:"名词", w:"endeavor", pos:"n./v.", cn:"努力，事业；尽力", ex:"scientific endeavor (3套选项)" },
+  { id:"v51", g:"名词", w:"consensus", pos:"n.", cn:"共识，一致意见", ex:"general consensus among experts (24.6)" },
+  { id:"v52", g:"名词", w:"equity", pos:"n.", cn:"公平，公正", ex:"equity issues / inequality (25.12)" },
+  { id:"v53", g:"名词", w:"impetus", pos:"n.", cn:"动力，推动力", ex:"give fresh impetus to (选词真题)" },
+  { id:"v54", g:"名词", w:"wellbeing", pos:"n.", cn:"福祉，身心健康", ex:"ensure the wellbeing of (5/15套)" },
+  { id:"v55", g:"名词", w:"trait", pos:"n.", cn:"特质，特征", ex:"aesthetic / personality traits (6/15套)" },
+  { id:"v56", g:"名词", w:"emissions", pos:"n.", cn:"（气体等）排放", ex:"carbon emissions (6/15套)" },
+  { id:"v57", g:"名词", w:"mortality", pos:"n.", cn:"死亡率", ex:"premature mortality (25.12 选词)" },
+  { id:"v58", g:"名词", w:"demographic", pos:"adj./n.", cn:"人口统计的；人群", ex:"demographic shifts (26.6)" },
+  { id:"v59", g:"名词", w:"spectrum", pos:"n.", cn:"范围，系列；光谱", ex:"a broad spectrum of (2套选词)" },
+  { id:"v60", g:"名词", w:"credentials", pos:"n.", cn:"资质，资历，证书", ex:"academic credentials (选词高频)" },
+  { id:"v61", g:"名词", w:"layman", pos:"n.", cn:"外行，门外汉", ex:"many laymen believe (25.12 选词)" },
+  { id:"v62", g:"名词", w:"inertia", pos:"n.", cn:"惰性，惯性", ex:"behavioral inertia (24.6 整篇)" },
+  { id:"v63", g:"名词", w:"proximity", pos:"n.", cn:"接近，邻近", ex:"close proximity to (26.6 选词)" },
+  { id:"v64", g:"名词", w:"climate", pos:"n.", cn:"氛围（熟词僻义！）", ex:"safety climate = 安全氛围 (24.6!)" },
+  { id:"v65", g:"副词", w:"adversely", pos:"adv.", cn:"不利地，负面地", ex:"adversely affect health (25.6/25.12)" },
+  { id:"v66", g:"副词", w:"substantially", pos:"adv.", cn:"大幅地，实质上", ex:"differ substantially (26.6 匹配)" },
+  { id:"v67", g:"副词", w:"dramatically", pos:"adv.", cn:"急剧地，显著地", ex:"drop / rise dramatically (多套)" },
+  { id:"v68", g:"副词", w:"inherently", pos:"adv.", cn:"本质上，固有地", ex:"inherently superior (25.12/26.6)" },
+  { id:"v69", g:"副词", w:"intrinsically", pos:"adv.", cn:"内在地，本质上", ex:"intrinsically linked (2套选词!)" },
+  { id:"v70", g:"副词", w:"readily", pos:"adv.", cn:"轻易地；欣然地", ex:"readily available / accept (3套选项)" },
+  { id:"v71", g:"副词", w:"recklessly", pos:"adv.", cn:"鲁莽地，轻率地", ex:"act recklessly (2套选词/解析)" },
+  { id:"v72", g:"副词", w:"perpetually", pos:"adv.", cn:"持续不断地，永久地", ex:"perpetually changing (选词真题)" },
+  { id:"v73", g:"副词", w:"predominantly", pos:"adv.", cn:"主要地，占主导地", ex:"predominantly driven by (阅读高频)" },
+  { id:"v74", g:"副词", w:"virtually", pos:"adv.", cn:"几乎，实质上", ex:"virtually impossible (多套)" },
+  { id:"v75", g:"副词", w:"ultimately", pos:"adv.", cn:"最终，归根结底", ex:"ultimately lead to (5/15套)" },
+  { id:"v76", g:"副词", w:"regardless", pos:"adv.", cn:"不管，不顾", ex:"regardless of age / status (5/15套)" }
+];
+
+const SYNS = [
+  { id:"s1", a:"reevaluate the harm", b:"reexamine detrimental effects", cn:"重新评估危害", yr:"25.12" },
+  { id:"s2", a:"drain vitality / levels", b:"deplete vitality / exhausted", cn:"耗尽精力/极度疲惫", yr:"24.06" },
+  { id:"s3", a:"slash labour costs", b:"cut labour costs", cn:"削减人力成本", yr:"25.12" },
+  { id:"s4", a:"discern the difference", b:"distinguish between A and B", cn:"辨别差异", yr:"25.12" },
+  { id:"s5", a:"contemplating an endeavor", b:"thinking of an endeavor", cn:"思考/筹划某项事业", yr:"25.12" },
+  { id:"s6", a:"curb / rein in", b:"stop / control", cn:"遏制，严控", yr:"26.06" },
+  { id:"s7", a:"eliminate", b:"get rid of", cn:"消除，摆脱", yr:"24.06" },
+  { id:"s8", a:"initiate the change", b:"start a change of behavior", cn:"发起改变", yr:"24.06" },
+  { id:"s9", a:"abandon ... altogether", b:"give up ... completely", cn:"彻底放弃", yr:"24.06" },
+  { id:"s10", a:"overcoming inertia", b:"conquer the inertia", cn:"克服惰性", yr:"24.06" },
+  { id:"s11", a:"persisting in a task", b:"go on with work", cn:"坚持做某事", yr:"26.06" },
+  { id:"s12", a:"enhancing productivity", b:"improve the yield", cn:"提高产量/生产力", yr:"26.06" },
+  { id:"s13", a:"race to solve", b:"raced to address", cn:"竞相解决", yr:"25.12" },
+  { id:"s14", a:"bridging that gap", b:"fill the gap", cn:"填补缺口", yr:"25.12" },
+  { id:"s15", a:"seek out people", b:"ask for opinions of those", cn:"主动征求意见", yr:"25.12" },
+  { id:"s16", a:"prevented from accessing", b:"stop ... from using", cn:"阻止接触/使用", yr:"26.06" },
+  { id:"s17", a:"seems inevitable", b:"appears to be a certainty", cn:"似乎不可避免/必然", yr:"25.12" },
+  { id:"s18", a:"a severe shortage", b:"an acute shortage", cn:"严重短缺", yr:"25.12" },
+  { id:"s19", a:"a stark decrease", b:"a steep decrease", cn:"急剧下降", yr:"24.06" },
+  { id:"s20", a:"most noticeable difference", b:"a very obvious change", cn:"最明显的变化", yr:"24.06" },
+  { id:"s21", a:"made it easier to", b:"lenient policies", cn:"宽松的政策", yr:"26.06" },
+  { id:"s22", a:"inadequately resourced", b:"poorly financed", cn:"资金/资源不足", yr:"26.06" },
+  { id:"s23", a:"neither practical nor desirable", b:"unrealistic and inadvisable", cn:"不切实际且不可取", yr:"26.06" },
+  { id:"s24", a:"in a very gradual way", b:"step by step", cn:"循序渐进地", yr:"26.06" },
+  { id:"s25", a:"conventional bricks-built", b:"traditional restaurants", cn:"传统的", yr:"25.12" },
+  { id:"s26", a:"cautionary yellow light", b:"warning yellow light", cn:"警示性的", yr:"25.12" },
+  { id:"s27", a:"with various deviations", b:"despite some variations", cn:"存在差异/偏差", yr:"25.12" },
+  { id:"s28", a:"will be heartening for", b:"will give hope to", cn:"令人鼓舞的", yr:"25.12" },
+  { id:"s29", a:"keen to", b:"eager to", cn:"渴望做某事", yr:"25.12" },
+  { id:"s30", a:"only slightly reworded", b:"slight alterations in wording", cn:"措辞微调", yr:"24.06" },
+  { id:"s31", a:"affordable", b:"made it possible to buy", cn:"买得起的", yr:"25.12" },
+  { id:"s32", a:"has its downsides", b:"has disadvantages", cn:"有弊端/缺点", yr:"26.06" },
+  { id:"s33", a:"experts generally agree", b:"general consensus among experts", cn:"专家普遍共识", yr:"24.06" },
+  { id:"s34", a:"no account or record", b:"no evidence / no proof", cn:"没有证据/记录", yr:"24.06" },
+  { id:"s35", a:"calls for urgent solutions", b:"urgent action must be taken", cn:"亟需解决方案", yr:"24.12" },
+  { id:"s36", a:"be relatively independent", b:"rely mostly on themselves", cn:"主要依靠自己", yr:"24.12" },
+  { id:"s37", a:"let nature have its way", b:"without human intervention", cn:"无人工干预/顺其自然", yr:"26.06" },
+  { id:"s38", a:"closely correlated to", b:"the more A, the more likely B", cn:"紧密正相关", yr:"26.06" },
+  { id:"s39", a:"doubles down on pursuit", b:"get more committed to pursuit", cn:"加倍投入/执迷", yr:"25.12" },
+  { id:"s40", a:"the very sources of X", b:"the root cause of X", cn:"根本原因", yr:"24.06" },
+  { id:"s41", a:"scores of years", b:"decades / dozens of years", cn:"数十年（score=20）", yr:"26.06" },
+  { id:"s42", a:"two-thirds of (67%)", b:"most of", cn:"大多数（注意 2/5 ≠ most）", yr:"24.12" },
+  { id:"s43", a:"it's invisible", b:"cannot see it", cn:"看不见的", yr:"24.12" },
+  { id:"s44", a:"dozed the entire ride", b:"slept the entire ride", cn:"全程打盹/睡觉", yr:"24.06" },
+  { id:"s45", a:"space out vacations evenly", b:"plan multiple breaks across the year", cn:"分散休假", yr:"26.06" },
+  { id:"s46", a:"fairly consistent across board", b:"almost the same everywhere", cn:"普遍一致", yr:"25.12" }
+];
+
+const TRANS = [
+  { id:"t1", c:"科技工程", cn:"人工智能", en:"artificial intelligence", alt:["ai"] },
+  { id:"t2", c:"科技工程", cn:"远程医疗", en:"telemedicine", alt:["remote medical care","remote care"] },
+  { id:"t3", c:"科技工程", cn:"卫星导航系统", en:"satellite navigation system", alt:["satellite navigation"] },
+  { id:"t4", c:"科技工程", cn:"空间站 / 宇航员", en:"space station / astronaut", alt:["space station","astronaut"] },
+  { id:"t5", c:"科技工程", cn:"高精度定位", en:"high-precision positioning", alt:["high precision positioning"] },
+  { id:"t6", c:"科技工程", cn:"高度自动化", en:"highly automated", alt:["high automation"] },
+  { id:"t7", c:"科技工程", cn:"无人机", en:"drone", alt:["drones"] },
+  { id:"t8", c:"科技工程", cn:"战略性新兴产业", en:"strategic emerging industries", alt:["strategic emerging industry"] },
+  { id:"t9", c:"科技工程", cn:"交通基础设施", en:"transport infrastructure", alt:["transportation infrastructure"] },
+  { id:"t10", c:"科技工程", cn:"碳排放", en:"carbon emissions", alt:["carbon emission"] },
+  { id:"t11", c:"科技工程", cn:"科研投入", en:"investment in scientific research", alt:["research investment"] },
+  { id:"t12", c:"科技工程", cn:"广泛应用", en:"be widely applied in", alt:["widely applied","widely used"] },
+  { id:"t13", c:"科技工程", cn:"攻克技术难题", en:"overcome technical hurdles", alt:["overcome technical difficulties","solve technical problems"] },
+  { id:"t14", c:"科技工程", cn:"不间断运作", en:"operate around the clock", alt:["operate continuously","24-hour operation"] },
+  { id:"t15", c:"经济民生", cn:"改革开放", en:"reform and opening-up", alt:["reform and opening up"] },
+  { id:"t16", c:"经济民生", cn:"高质量发展", en:"high-quality development", alt:["high quality development"] },
+  { id:"t17", c:"经济民生", cn:"可持续发展", en:"sustainable development", alt:[] },
+  { id:"t18", c:"经济民生", cn:"乡村振兴", en:"rural revitalization", alt:[] },
+  { id:"t19", c:"经济民生", cn:"数字经济", en:"digital economy", alt:[] },
+  { id:"t20", c:"经济民生", cn:"电子商务", en:"e-commerce", alt:["ecommerce","electronic commerce"] },
+  { id:"t21", c:"经济民生", cn:"直播带货", en:"live-streaming commerce", alt:["livestreaming commerce","live streaming commerce"] },
+  { id:"t22", c:"经济民生", cn:"物流网络", en:"logistics network", alt:[] },
+  { id:"t23", c:"经济民生", cn:"打破信息壁垒", en:"break down information barriers", alt:["break information barriers"] },
+  { id:"t24", c:"经济民生", cn:"拓宽销售渠道", en:"broaden sales channels", alt:["expand sales channels"] },
+  { id:"t25", c:"经济民生", cn:"增收致富", en:"increase income and achieve prosperity", alt:["increase income"] },
+  { id:"t26", c:"经济民生", cn:"使……惠及更多……", en:"make ... accessible to more", alt:["benefit more"] },
+  { id:"t27", c:"经济民生", cn:"经济效益", en:"economic benefits", alt:["economic benefit"] },
+  { id:"t28", c:"经济民生", cn:"民族复兴", en:"national rejuvenation", alt:[] },
+  { id:"t29", c:"文化美德", cn:"历史悠久", en:"boast a long history", alt:["have a long history","has a long history"] },
+  { id:"t30", c:"文化美德", cn:"文化符号", en:"cultural symbol", alt:[] },
+  { id:"t31", c:"文化美德", cn:"沿用至今", en:"be passed down to this day", alt:["passed down to this day"] },
+  { id:"t32", c:"文化美德", cn:"象征……", en:"symbolize", alt:["represent","stand for"] },
+  { id:"t33", c:"文化美德", cn:"自强自立", en:"self-reliance and self-improvement", alt:["self-reliance"] },
+  { id:"t34", c:"文化美德", cn:"尊老敬老", en:"respect and assist the elderly", alt:["respect the elderly"] },
+  { id:"t35", c:"文化美德", cn:"节俭", en:"frugality", alt:["thrift","being thrifty"] },
+  { id:"t36", c:"文化美德", cn:"节约型社会", en:"resource-conserving society", alt:["conservation-oriented society"] },
+  { id:"t37", c:"文化美德", cn:"低碳生活方式", en:"low-carbon lifestyle", alt:["low carbon lifestyle"] },
+  { id:"t38", c:"文化美德", cn:"资源循环利用", en:"resource recycling", alt:["recycling of resources"] },
+  { id:"t39", c:"文化美德", cn:"社会共识", en:"social consensus", alt:[] },
+  { id:"t40", c:"文化美德", cn:"艺术价值", en:"artistic value", alt:[] },
+  { id:"t41", c:"文化美德", cn:"做工精良", en:"exquisite craftsmanship", alt:["fine craftsmanship"] },
+  { id:"t42", c:"文化美德", cn:"美好祝福", en:"good wishes", alt:["blessings","best wishes"] }
+];
+
+const TRANS_FRAMES = [
+  { cn: "……使……得到快速发展", en: "Advances in [technology] have enabled [China's medical industry] to develop rapidly." },
+  { cn: "……蓬勃发展正深刻改变……的面貌", en: "The booming development of [e-commerce] is profoundly transforming the landscape of [rural China]." },
+  { cn: "……是中华民族传统美德，深深植根于……", en: "[Respecting the elderly] is a traditional virtue of the Chinese nation, deeply rooted in Chinese culture." },
+  { cn: "在……领域不断取得突破，跃升全球第一", en: "China has continuously made breakthroughs in [AI and aerospace], ranking first globally in [export volume]." },
+  { cn: "……与……深度融合，为……注入新动能/活力", en: "The deep integration of [digital economy] and [rural revitalization] is injecting unprecedented vitality into [development]." },
+  { cn: "出台一系列政策保障……，为……做出重大贡献", en: "The government has rolled out a series of policies to safeguard [X], making significant contributions to [human progress]." }
+];
+
+const TACTICS = [
+  {
+    id: "listen", label: "听力 (248.5分)",
+    title: "听力理解焚诀 · 30 分钟生死战",
+    mantra: "听力不是考听懂 100%，而是考「抢跑划选项 + 听信号词截胡」。特别记住：第 16–25 题（Section C 讲座）每题 14.2 分（抵前面 2 题！）且原词复现最多，越到后面越要集中注意力。",
+    steps: [
+      ["1. 抢跑预读", "14:50 试音扫前 4 题；15:26 写完作文立刻翻到听力页，用最后 4 分钟把长对话 1–8 题全部划完；每节读 Directions 时先涂上一节的卡再往后划题。"],
+      ["2. 竖看划 2 处", "竖着扫 A/B/C/D 四个选项——相同的主语/词直接无视（那是主题），只划不同的动词、核心宾语和态度词（如 reduce / ignore / vague / absurd）。"],
+      ["3. 信号词截胡", "每篇前 3 句话 85% 藏第 1 题；听见 <strong>but / however / actually / in fact</strong>（答案在转折后）、<strong>so / because</strong>（因果结论）、<strong>study / research / suggest</strong>、<strong>only / most / number one</strong> 立刻锁定。"],
+      ["4. 讲座保命律", "Section C 听不懂整句时：哪个选项实词原词复现最多、且前后没听见 not / hardly / instead of 否定反转，果断选！且务必<strong>边听边涂答题卡 1</strong>，音频停立刻收卡。"]
+    ],
+    qa: [
+      { q: "15:26 提前写完作文，剩下的 4 分钟该干嘛？", a: "立刻翻到听力页，竖看划出第 1–8 题选项里的动词与差异词，千万别发呆！" },
+      { q: "听力哪 10 道题最值钱、最不能走神？", a: "最后 Section C 讲座 16–25 题：每题 14.2 分（前面 1–15 题才 7.1 分），而且视听一致原词复现比例最高！" },
+      { q: "最后 7 天做完 1 套听力，怎样复盘提分最快？", a: "只看错题和蒙对题 → 对本地解析 [题号] 原文句找卡点（生词/连读/替换）→ 开 1.15x 看原文跟读一遍，再闭眼原速盲听一遍。" }
+    ]
+  },
+  {
+    id: "careful", label: "仔细阅读 (142分)",
+    title: "仔细阅读焚诀 · 全卷第一命脉（14.2 分/题）",
+    mantra: "发下答题卡 2 第一时间直奔 46–55 题！严禁通读全文——本质是「按顺序文字找茬」，每篇限 9–10 分钟，每题只精读定位句及其上下各 1 句。",
+    steps: [
+      ["1. 只读题干", "绝不提前读 20 个选项（防止被 15 个错项污染脑子）！先读 5 道题干圈出人名、机构、数字、年份等定位词。"],
+      ["2. 题文同序", "46 题在 1–2 段，47 题顺延往下；遇到找不到定位词的题，先做前后题，答案一定夹在中间段落里。"],
+      ["3. 正确项长相", "一定是定位句的<strong>同义替换</strong>，语气常偏委婉留白（may / tend to / likely）。选最贴近原文表层意思的，绝不替作者深层脑补！"],
+      ["4. 四大照妖镜", "基于 15 套解析统计直接排错：① <strong>原词拼凑</strong>但逻辑篡改（200次）；② <strong>无中生有</strong>常识正确但原文没提（150次）；③ <strong>相反/偷换比例</strong>如 two in five(40%) ≠ most（66次）；④ <strong>绝对词</strong> must/all/only 或把别人观点安给作者（64次）。"]
+    ],
+    qa: [
+      { q: "遇到例子题（Why does the author mention X?）该看哪句话？", a: "别纠结例子细节！答案 90% 在例子的「前一句」或「后一句」（作者的论点句）。" },
+      { q: "态度题看到 indifferent / biased / puzzled 怎么处理？", a: "直接秒排！六级学术文章作者从不冷漠、偏见或困惑。" },
+      { q: "原文说 two in five girls，选项写 Most girls，能选吗？", a: "绝不能！two in five 是 40%，不到一半，而 Most 是 >50%，这是 2026.06 真实考过的比例坑！" }
+    ]
+  },
+  {
+    id: "match", label: "长篇匹配 (71分)",
+    title: "长篇匹配焚诀 · 13 分钟保 8 争 9 送分题",
+    mantra: "严禁先通读 15 段大长文！靠「双关键词定位 + 先吃显眼词铁定题」，做完仔细阅读立刻拿下这 71 分。",
+    steps: [
+      ["1. 圈双定位词", "2 分钟扫完 36–45 题，每题只圈 2 个词：① 显眼词（人名/地名/数字/年份/连字符词/引号词）；② 核心动宾词（用来核对同义替换）。"],
+      ["2. 扫段吃硬骨", "从 A 段往下速扫每段<strong>首句、尾句、转折句和引号句</strong>。一旦同时命中某题的显眼词 + 动作意思，立刻填字母并在题号前打勾划掉。"],
+      ["3. NB 复选铁律", "近三年 14/15 套都有 NB: more than once（必有 1–2 个段落选两次），所以选过的段落只打轻勾，不要划死！最后 2–3 道抽象题再回头补配。"]
+    ],
+    qa: [
+      { q: "某一段已经匹配给第 38 题了，后面还能再选它吗？", a: "只要题干印了 NB: You may choose a paragraph more than once（近三年 14/15 套都有），就极可能还要用一次，别划死！" },
+      { q: "看到某段出现题干里的 1 个高频主题词（如 smartphone），能直接选吗？", a: "不能！全文都在讲主题词，必须靠「显眼词 + 另一个核心动宾/细节词」双命中才能锁死。" }
+    ]
+  },
+  {
+    id: "cloze", label: "选词填空 (35.5分)",
+    title: "选词填空焚诀 · 全卷最后 5 分钟词性收割",
+    mantra: "每空仅 3.55 分（4 空才顶 1 道仔细阅读），全卷最大时间黑洞！必须放最后 5–6 分钟做，靠词性秒填拿 15–21 分即胜利。",
+    steps: [
+      ["1. 30 秒标词性", "给 A–O 15 个词标 4 类：<strong>adv.(-ly)</strong>、<strong>adj.(-al/-ive/-ous)</strong>、<strong>n.(-tion/-ment/-ity)</strong>、<strong>v.(细分原/s/ed/ing)</strong>。实测动词最多(44%)，副词最少(11%)。"],
+      ["2. 先收白给空", "① <code>be/v. + [空] + adj./v.</code> 必填<strong>副词 adv.</strong>（15 词里往往只有 1–2 个 -ly，第 1 秒白拿！）；② <code>to / can / should + [空]</code> 必填<strong>动词原形</strong>；③ <code>a/the/adj. + [空] + 介词</code> 必填<strong>名词</strong>。"],
+      ["3. 细分动词空", "<code>have/be + [空]</code> 遇物或 by 多填 <strong>v-ed</strong>，主动填 <strong>v-ing</strong>；<code>介词 + [空] + 名词</code> 必填 <strong>v-ing</strong>；单数主语现在时找 <strong>v-s</strong>。"],
+      ["4. 止损涂满", "每个词最多用一次，填定立刻划掉；剩下 2–3 个纠结空直接从同词性未用词里蒙一个涂满，绝不超时！"]
+    ],
+    qa: [
+      { q: "遇到句子 is [空] important，15 个词里有 2 个 -ly 副词，怎么做？", a: "系动词 + [空] + 形容词必考副词！瞬间从 15 选 1 变成 2 选 1，3 秒带入语义拿分。" },
+      { q: "如果剩 6 分钟还没做选词填空，该先做它还是先做翻译？", a: "永远先保翻译（106.5 分）和仔细阅读（142 分）！选词填空哪怕全凭词性速填 4–5 分钟也能拿一半的分。" }
+    ]
+  },
+  {
+    id: "trans_time", label: "翻译 & 时间轴",
+    title: "汉译英降维焚诀 & 考场 145 分钟逆向顺序",
+    mantra: "翻译 12 字诀：「先抓主谓宾，无主补中国，修饰往后扔，忘词说人话」。考场铁序：作文(26m) → 偷看听力(4m) → 听力(30m) → 仔细阅读(20m) → 匹配(14m) → 翻译(24m) → 选词(6m)。",
+    steps: [
+      ["1. 翻译切主干", "下笔前先圈每句「谁 + 干什么」主谓宾；中文无主句一律补 <strong>China / The government / People</strong>，或改<strong>被动语态</strong>（has been widely applied）。"],
+      ["2. 修饰全后置", "中文长定语别堆前面！全扔名词后面用 <strong>which/that</strong>、<strong>with/through/in</strong> 或逗号 + <strong>v-ing</strong>（如 , injecting new vitality into...）。"],
+      ["3. 时态三把尺", "历史事件 → 一般过去时；“近年来 / 改革开放以来 / 已经” → <strong>现在完成时 (has/have done)</strong>；客观现状 → 一般现在时。"],
+      ["4. 考场时间红线", "15:26 作文必须停笔偷看听力；16:00 听力完收答题卡 1；16:05 发卡 2 先做 46–55 题仔细阅读 → 36–45 题匹配 → 翻译 → 最后 17:03 再做 26–35 题选词填空。"]
+    ],
+    qa: [
+      { q: "翻译里遇到「长者食堂」「远程医疗」「病虫害」完全不会拼怎么办？", a: "绝对不留白！用人话降维直译：dining halls for old people / medical care from far places / harmful insects and plant diseases，照拿 80% 语义分！" },
+      { q: "为什么严禁按试卷顺序（A选词 → B匹配 → C仔细阅读）做阅读？", a: "选词填空每空才 3.55 分却极易卡壳 15 分钟；一旦耗干精力，后面每题 14.2 分的仔细阅读没时间做，整场直接崩盘！" }
+    ]
+  }
+];
+
+// ==================== STATE & STORAGE ====================
+const STORE_KEY = "cet6_sprint_done_v1";
+let doneSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]"));
+
+function saveDone() {
+  localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
+  updateGlobalProgress();
+}
+function toggleDone(id) {
+  if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+  saveDone();
+}
+function updateGlobalProgress() {
+  const total = VOCAB.length + SYNS.length + TRANS.length;
+  document.getElementById("globalDone").textContent = doneSet.size;
+  document.getElementById("globalTotal").textContent = total;
+}
+
+(function setCountdown() {
+  const exam = new Date("2026-12-12T15:00:00+08:00");
+  const now = new Date();
+  const diff = Math.ceil((exam - now) / (1000 * 60 * 60 * 24));
+  const el = document.getElementById("countdown");
+  if (diff > 0) el.textContent = `剩 ${diff} 天`;
+  else if (diff === 0) el.textContent = "今日开考";
+  else el.textContent = "CET-6 备考";
+})();
+
+// ==================== UNIFIED TAB SWITCHING (DESKTOP + MOBILE) ====================
+let activeTab = "essay";
+function switchTab(tabId) {
+  stopSpeech();
+  activeTab = tabId;
+  document.querySelectorAll(".tab-btn, .bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+document.querySelectorAll(".tab-btn, .bnav-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("确定清空所有「已掌握」打卡记录吗？")) return;
+  doneSet.clear();
+  saveDone();
+  renderVocab();
+  renderSyn();
+  renderTrans();
+  showToast("已清空打卡进度");
+});
+
+// ==================== TAB 1: ESSAY ====================
+let essayTpl = "pos";
+let essayMode = "read";
+let drillMaskFills = false;
+
+const promptSelect = document.getElementById("promptSelect");
+PROMPTS_15.forEach((p, idx) => {
+  const opt = document.createElement("option");
+  opt.value = idx;
+  opt.textContent = p.label;
+  promptSelect.appendChild(opt);
+});
+function setPromptIdx(newIdx) {
+  const idx = (newIdx + PROMPTS_15.length) % PROMPTS_15.length;
+  promptSelect.value = idx;
+  essayTpl = PROMPTS_15[idx].tpl;
+  syncEssaySegs();
+  renderEssay();
+}
+promptSelect.addEventListener("change", () => setPromptIdx(Number(promptSelect.value)));
+document.getElementById("prevPromptBtn").onclick = () => setPromptIdx(Number(promptSelect.value) - 1);
+document.getElementById("nextPromptBtn").onclick = () => setPromptIdx(Number(promptSelect.value) + 1);
+
+function syncEssaySegs() {
+  document.querySelectorAll("#essayTplSeg button").forEach(b => b.classList.toggle("active", b.dataset.tpl === essayTpl));
+  document.querySelectorAll("#essayModeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === essayMode));
+}
+document.querySelectorAll("#essayTplSeg button").forEach(b => {
+  b.addEventListener("click", () => {
+    essayTpl = b.dataset.tpl;
+    if (essayMode === "drill") {
+      const idx = PROMPTS_15.findIndex(p => p.tpl === essayTpl);
+      if (idx >= 0) promptSelect.value = idx;
+    }
+    syncEssaySegs();
+    renderEssay();
+  });
+});
+document.querySelectorAll("#essayModeSeg button").forEach(b => {
+  b.addEventListener("click", () => {
+    essayMode = b.dataset.mode;
+    if (essayMode === "drill") essayTpl = PROMPTS_15[Number(promptSelect.value)].tpl;
+    syncEssaySegs();
+    renderEssay();
+  });
+});
+
+document.getElementById("toggleCnBtn").addEventListener("click", () => {
+  const d = document.getElementById("essayCnDrawer");
+  d.classList.toggle("open");
+  document.getElementById("toggleCnBtn").textContent = d.classList.contains("open") ? "收起中文对照" : "显示中文对照";
+});
+document.getElementById("togglePhraseBtn").addEventListener("click", () => {
+  const d = document.getElementById("essayPhraseDrawer");
+  d.classList.toggle("open");
+  document.getElementById("togglePhraseBtn").textContent = d.classList.contains("open") ? "收起万能短语" : "4 组万能短语";
+});
+
+function updateClozeCounter() {
+  const all = document.querySelectorAll("#essayBody .cloze").length;
+  const rev = document.querySelectorAll("#essayBody .cloze.revealed").length;
+  document.getElementById("essayHint").textContent = `点灰块逐个默背 · 已揭晓 ${rev} / ${all} 处`;
+}
+
+function renderEssay() {
+  const data = ESSAYS[essayTpl];
+  const body = document.getElementById("essayBody");
+  const head = document.getElementById("essayHeading");
+  const hint = document.getElementById("essayHint");
+  const drillBar = document.getElementById("essayDrillBar");
+  const rightActions = document.getElementById("essayActionsRight");
+
+  document.getElementById("essayCnDrawer").innerHTML = data.cn.map(line => `<p>${line}</p>`).join("");
+  drillBar.style.display = essayMode === "drill" ? "block" : "none";
+  rightActions.innerHTML = "";
+
+  if (essayMode === "read") {
+    head.textContent = data.title;
+    hint.textContent = "极简通读 · 全文仅 3 处划线填空";
+    body.innerHTML = data.readHtml;
+    const bSpk = document.createElement("button");
+    bSpk.className = "btn-outline";
+    bSpk.textContent = "🔊 朗读模板";
+    bSpk.dataset.idleLabel = "🔊 朗读模板";
+    bSpk.dataset.stopLabel = "⏹ 停止朗读";
+    bSpk.onclick = () => {
+      const spoken = essayTpl === "pos"
+        ? "There is no denying that this quality plays a vital role in both personal growth and social progress. The reasons and practical value behind this consensus are worth exploring. First and foremost, it equips individuals with the inner strength and solid competence needed in an ever-changing world. For instance, by taking steady daily actions, people can achieve lasting growth rather than drifting aimlessly. Moreover, from a broader societal perspective, practicing it fosters a positive atmosphere that unites people and drives lasting development. Only when more individuals turn this awareness into concrete daily actions can our society remain dynamic and hopeful. In conclusion, it is by no means an empty slogan, but a practical compass for a brighter future. Therefore, it is high time that we took proactive steps, starting from small daily habits, to make a real difference."
+        : "Such concern is understandable, as blind over-reliance on new technology may indeed weaken independent thinking. However, when used wisely, it can serve as a helpful tool rather than a threat. On the one hand, it excels at handling repetitive routines, freeing humans to focus on higher-level imagination and creativity. For instance, by using it thoughtfully to organize routine work, people can boost efficiency without losing their own judgment. On the other hand, keeping a clear boundary is essential: technology should assist human effort instead of replacing our curiosity and critical thinking. Only when we master the tool rather than being controlled by it can we enjoy its true benefits. In conclusion, whether it harms or benefits us depends not on the tool itself, but on the wisdom of its users. Therefore, it is high time that we took balanced steps, staying open-minded yet self-disciplined, to embrace a smarter future.";
+      speak(spoken, bSpk);
+    };
+    rightActions.append(bSpk);
+  } else if (essayMode === "cloze") {
+    head.textContent = data.title + " · 挖空默背";
+    body.innerHTML = data.clozeHtml;
+    body.querySelectorAll(".cloze").forEach(sp => {
+      sp.addEventListener("click", () => { sp.classList.toggle("revealed"); updateClozeCounter(); });
+    });
+    updateClozeCounter();
+    const b1 = document.createElement("button");
+    b1.className = "btn-outline";
+    b1.textContent = "全部遮住";
+    b1.onclick = () => { body.querySelectorAll(".cloze").forEach(s => s.classList.remove("revealed")); updateClozeCounter(); };
+    const b2 = document.createElement("button");
+    b2.className = "btn-primary";
+    b2.textContent = "揭晓下一空";
+    b2.onclick = revealNextCloze;
+    rightActions.append(b1, b2);
+  } else {
+    const p = PROMPTS_15[Number(promptSelect.value)];
+    head.textContent = `${p.label}`;
+    const cls = drillMaskFills ? "e-fill masked" : "e-fill";
+    if (p.tpl === "pos") {
+      body.innerHTML = `
+        <p><em>${p.first}</em> There is no denying that <span class="${cls}">${p.s1}</span> plays a vital role in both personal growth and social progress. The reasons and practical value behind this consensus are worth exploring.</p>
+        <p>First and foremost, <span class="${cls}">${p.s1}</span> equips individuals with the inner strength and solid competence needed in an ever-changing world. For instance, by <span class="${cls}">${p.s2}</span>, people can <span class="${cls}">${p.s3}</span> rather than drifting aimlessly. Moreover, from a broader societal perspective, practicing <span class="${cls}">${p.s1}</span> fosters a positive atmosphere that unites people and drives lasting development. Only when more individuals turn this awareness into concrete daily actions can our society remain dynamic and hopeful.</p>
+        <p>In conclusion, <span class="${cls}">${p.s1}</span> is by no means an empty slogan, but a practical compass for a brighter future. Therefore, it is high time that we took proactive steps—starting from small daily habits—to make a real difference.</p>
+      `;
+    } else {
+      body.innerHTML = `
+        <p><em>${p.first}</em> Such concern is understandable, as blind over-reliance on <span class="${cls}">${p.s1}</span> may indeed weaken independent thinking. However, when used wisely, it can serve as a helpful tool rather than a threat.</p>
+        <p>On the one hand, <span class="${cls}">${p.s1}</span> excels at handling repetitive routines, freeing humans to focus on higher-level imagination and creativity. For instance, by <span class="${cls}">${p.s2}</span>, people can <span class="${cls}">${p.s3}</span> without losing their own judgment. On the other hand, keeping a clear boundary is essential: technology should assist human effort instead of replacing our curiosity and critical thinking. Only when we master the tool rather than being controlled by it can we enjoy its true benefits.</p>
+        <p>In conclusion, whether <span class="${cls}">${p.s1}</span> harms or benefits us depends not on the tool itself, but on the wisdom of its users. Therefore, it is high time that we took balanced steps—staying open-minded yet self-disciplined—to embrace a smarter future.</p>
+      `;
+    }
+    const wc = body.innerText.trim().split(/\s+/).length;
+    hint.textContent = `${p.tpl === "ai" ? "自动套模板二" : "自动套模板一"} · 约 ${wc} 词`;
+    body.querySelectorAll(".e-fill").forEach(sp => {
+      sp.addEventListener("click", () => sp.classList.toggle("masked"));
+    });
+    const bc = document.createElement("button");
+    bc.className = "btn-outline";
+    bc.textContent = "复制范文";
+    bc.onclick = () => {
+      navigator.clipboard?.writeText(body.innerText).then(() => showToast("已复制完整范文")).catch(() => showToast("长按文字可手动复制"));
+    };
+    const bm = document.createElement("button");
+    bm.className = "btn-primary";
+    bm.textContent = drillMaskFills ? "显示所有填空" : "遮住填空自测";
+    bm.onclick = () => { drillMaskFills = !drillMaskFills; renderEssay(); };
+    rightActions.append(bc, bm);
+  }
+}
+
+function revealNextCloze() {
+  const next = document.querySelector("#essayBody .cloze:not(.revealed)");
+  if (next) { next.classList.add("revealed"); updateClozeCounter(); }
+}
+
+// ==================== TAB 2: VOCAB ====================
+const VOCAB_GROUPS = ["全部", "动词", "认知", "形容词", "名词", "副词"];
+let vocabGroup = "全部";
+let vocabMode = "list";
+let vocabDir = "en2cn"; // en2cn | cn2en
+let vocabRevealAll = false;
+let flashQueue = [];
+let flashHistory = [];
+let flashFlipped = false;
+
+const vgWrap = document.getElementById("vocabGroupPills");
+VOCAB_GROUPS.forEach(g => {
+  const btn = document.createElement("button");
+  btn.className = "pill" + (g === "全部" ? " active" : "");
+  const cnt = g === "全部" ? VOCAB.length : VOCAB.filter(v => v.g === g).length;
+  btn.textContent = `${g} ${cnt}`;
+  btn.onclick = () => {
+    vocabGroup = g;
+    vgWrap.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === btn));
+    rebuildFlashQueue();
+    renderVocab();
+  };
+  vgWrap.appendChild(btn);
+});
+
+document.getElementById("vocabSearch").addEventListener("input", renderVocab);
+document.getElementById("vocabOnlyTodo").addEventListener("change", () => { rebuildFlashQueue(); renderVocab(); });
+document.getElementById("vocabDirBtn").onclick = () => {
+  vocabDir = vocabDir === "en2cn" ? "cn2en" : "en2cn";
+  document.getElementById("vocabDirBtn").textContent = vocabDir === "en2cn" ? "模式：看英遮中" : "模式：看中遮英";
+  renderVocab();
+};
+document.querySelectorAll("#vocabModeSeg button").forEach(b => {
+  b.onclick = () => {
+    vocabMode = b.dataset.mode;
+    document.querySelectorAll("#vocabModeSeg button").forEach(x => x.classList.toggle("active", x === b));
+    if (vocabMode === "card") rebuildFlashQueue();
+    renderVocab();
+  };
+});
+document.getElementById("vocabRevealAllBtn").onclick = () => {
+  vocabRevealAll = !vocabRevealAll;
+  document.getElementById("vocabRevealAllBtn").textContent = vocabRevealAll ? "全部收起" : "全部展开";
+  renderVocab();
+};
+
+function getFilteredVocab() {
+  const onlyTodo = document.getElementById("vocabOnlyTodo").checked;
+  const q = (document.getElementById("vocabSearch").value || "").trim().toLowerCase();
+  return VOCAB.filter(v =>
+    (vocabGroup === "全部" || v.g === vocabGroup) &&
+    (!onlyTodo || !doneSet.has(v.id)) &&
+    (!q || v.w.toLowerCase().includes(q) || v.cn.includes(q) || v.ex.toLowerCase().includes(q))
+  );
+}
+
+function rebuildFlashQueue() {
+  flashQueue = [...getFilteredVocab()];
+  flashHistory = [];
+  for (let i = flashQueue.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [flashQueue[i], flashQueue[j]] = [flashQueue[j], flashQueue[i]];
+  }
+  flashFlipped = false;
+}
+
+function renderVocab() {
+  const listEl = document.getElementById("vocabListView");
+  const cardEl = document.getElementById("vocabCardView");
+  const listTb = document.getElementById("vocabListToolbar");
+
+  if (vocabMode === "list") {
+    listEl.style.display = "grid";
+    listTb.style.display = "flex";
+    cardEl.style.display = "none";
+    const items = getFilteredVocab();
+    if (!items.length) {
+      listEl.innerHTML = `<div class="card card-compact" style="grid-column:1/-1; text-align:center; color:var(--green);">没有匹配的待背词了！可以清空搜索或取消勾选「仅未掌握」。</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(v => {
+      const isDone = doneSet.has(v.id);
+      const frontHtml = vocabDir === "en2cn"
+        ? `<span class="v-word">${v.w}</span><span class="v-pos">${v.pos}</span><button class="spk-btn" data-spk="${v.w}" title="发音">🔊</button>`
+        : `<span class="v-word">${v.cn}</span><span class="v-pos">${v.pos}</span>`;
+      const backHtml = vocabDir === "en2cn"
+        ? `<div class="v-cn">${v.cn}</div><div class="v-colloc">${v.ex}</div>`
+        : `<div class="v-cn" style="font-family:Georgia,serif; font-size:15.5px;">${v.w} <button class="spk-btn" data-spk="${v.w}" style="margin-left:6px; vertical-align:middle;">🔊</button></div><div class="v-colloc">${v.ex}</div>`;
+      const hintTxt = vocabDir === "en2cn" ? "点开看中文与真题搭配" : "点开看英文拼写与搭配";
+      return `
+        <div class="v-item ${isDone ? "done" : ""}" data-id="${v.id}">
+          <button class="chk-btn" title="标记已掌握">✓</button>
+          <div class="v-main">
+            <div class="v-top">
+              ${frontHtml}
+              <span class="v-tag">${v.g}</span>
+            </div>
+            <div class="v-mask-box ${vocabRevealAll ? "open" : ""}">
+              ${vocabRevealAll ? backHtml : `<span class="hidden-hint">${hintTxt}</span>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll(".v-item").forEach(el => {
+      const id = el.dataset.id;
+      const item = VOCAB.find(x => x.id === id);
+      el.querySelector(".chk-btn").onclick = () => { toggleDone(id); renderVocab(); };
+      const bindSpk = scope => scope.querySelectorAll(".spk-btn").forEach(sb => {
+        sb.onclick = e => { e.stopPropagation(); speak(sb.dataset.spk, sb); };
+      });
+      bindSpk(el);
+      const box = el.querySelector(".v-mask-box");
+      const backHtml = vocabDir === "en2cn"
+        ? `<div class="v-cn">${item.cn}</div><div class="v-colloc">${item.ex}</div>`
+        : `<div class="v-cn" style="font-family:Georgia,serif; font-size:15.5px;">${item.w} <button class="spk-btn" data-spk="${item.w}" style="margin-left:6px; vertical-align:middle;">🔊</button></div><div class="v-colloc">${item.ex}</div>`;
+      const hintTxt = vocabDir === "en2cn" ? "点开看中文与真题搭配" : "点开看英文拼写与搭配";
+      const toggleBox = () => {
+        const opened = box.classList.toggle("open");
+        box.innerHTML = opened ? backHtml : `<span class="hidden-hint">${hintTxt}</span>`;
+        if (opened) bindSpk(box);
+      };
+      box.onclick = toggleBox;
+      el.querySelector(".v-word").onclick = toggleBox;
+    });
+  } else {
+    listEl.style.display = "none";
+    listTb.style.display = "none";
+    cardEl.style.display = "block";
+    renderFlashCard();
+  }
+}
+
+function renderFlashCard() {
+  const wrap = document.getElementById("vocabCardView");
+  if (!flashQueue.length) {
+    wrap.innerHTML = `
+      <div class="flash-card" style="cursor:default;">
+        <div style="font-size:20px; font-weight:700; color:var(--green);">本轮单卡速刷已完成</div>
+        <div style="font-size:13.5px; color:var(--ink-2); margin-top:8px;">这组词你已经全部过完一遍，可以切下一组或重新洗牌再来一轮。</div>
+        <button class="btn-primary" style="margin-top:18px;" id="flashRestart">重新洗牌再来一轮</button>
+      </div>`;
+    document.getElementById("flashRestart").onclick = () => { rebuildFlashQueue(); renderFlashCard(); };
+    return;
+  }
+  const cur = flashQueue[0];
+  const totalInGroup = Math.max(getFilteredVocab().length, flashQueue.length);
+  const remain = flashQueue.length;
+  const pct = Math.max(5, Math.round(((totalInGroup - remain) / totalInGroup) * 100));
+
+  wrap.innerHTML = `
+    <div class="flash-progress">
+      <span>分组：${vocabGroup}</span>
+      <span>剩余 ${remain} 词</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+    <div class="flash-card" id="theCard">
+      <button class="spk-btn flash-spk" id="flashSpk" title="朗读发音">🔊</button>
+      <div class="flash-word">${cur.w}</div>
+      <div class="flash-pos">${cur.pos} · ${cur.g}</div>
+      <div class="flash-reveal ${flashFlipped ? "show" : ""}" id="cardAns">
+        <div class="flash-cn">${cur.cn}</div>
+        <div class="flash-ex">${cur.ex}</div>
+      </div>
+      ${!flashFlipped ? `<div style="margin-top:24px; font-size:12.5px; color:var(--ink-3);">轻点卡片看释义</div>` : ""}
+    </div>
+    <div class="flash-actions">
+      <button class="btn-again" id="btnAgain">没记住，稍后再来</button>
+      <button class="btn-know" id="btnKnow">认识，斩掉 ✓</button>
+    </div>
+    <div class="flash-subbar">
+      <button class="btn-ghost" id="flashUndo" ${flashHistory.length ? "" : "disabled style='opacity:0.45'"}>↩ 撤销上一张</button>
+      <button class="btn-ghost" id="flashReshuffle">重新洗牌</button>
+    </div>
+    <div class="kbd-hint">快捷键：<kbd>Space</kbd> 翻牌 · <kbd>←</kbd> 再背一遍 · <kbd>→</kbd> 认识斩掉</div>
+    <div class="touch-hint">手势支持：轻点翻牌 · 右滑认识斩掉 · 左滑稍后再来</div>
+  `;
+  const card = document.getElementById("theCard");
+  document.getElementById("flashSpk").onclick = e => { e.stopPropagation(); speak(cur.w, e.currentTarget); };
+  card.onclick = () => { flashFlipped = !flashFlipped; renderFlashCard(); };
+  document.getElementById("btnAgain").onclick = flashAgain;
+  document.getElementById("btnKnow").onclick = flashKnow;
+  document.getElementById("flashUndo").onclick = flashUndo;
+  document.getElementById("flashReshuffle").onclick = () => { rebuildFlashQueue(); renderFlashCard(); showToast("已重新洗牌"); };
+
+  // Swipe gestures for mobile
+  let sx = 0, sy = 0;
+  card.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  card.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx > 0) { flashKnow(); showToast("已斩掉 ✓"); }
+      else { flashAgain(); showToast("已放回队列稍后重刷"); }
+    }
+  }, { passive: true });
+}
+
+function flashAgain() {
+  if (!flashQueue.length) return;
+  const cur = flashQueue.shift();
+  const prevDone = doneSet.has(cur.id);
+  flashHistory.push({ item: cur, prevDone, action: "again" });
+  doneSet.delete(cur.id);
+  saveDone();
+  flashQueue.splice(Math.min(4, flashQueue.length), 0, cur);
+  flashFlipped = false;
+  renderFlashCard();
+}
+function flashKnow() {
+  if (!flashQueue.length) return;
+  const cur = flashQueue.shift();
+  const prevDone = doneSet.has(cur.id);
+  flashHistory.push({ item: cur, prevDone, action: "know" });
+  doneSet.add(cur.id);
+  saveDone();
+  flashFlipped = false;
+  renderFlashCard();
+}
+function flashUndo() {
+  const last = flashHistory.pop();
+  if (!last) return;
+  if (last.action === "again") {
+    const idx = flashQueue.findIndex(x => x.id === last.item.id);
+    if (idx >= 0) flashQueue.splice(idx, 1);
+  }
+  if (last.prevDone) doneSet.add(last.item.id); else doneSet.delete(last.item.id);
+  saveDone();
+  flashQueue.unshift(last.item);
+  flashFlipped = false;
+  renderFlashCard();
+}
+
+// ==================== TAB 3: SYNONYMS (4-CHOICE WITH ALL 4 MEANINGS!) ====================
+let synMode = "list";
+let synRevealAll = false;
+let synQuizDir = "a2b"; // a2b (原文→选项) | b2a (选项→原文)
+let synQuizOnlyTodo = false;
+let quizQueue = [];
+let quizCurrent = null;
+let quizAnswered = false;
+let quizRight = 0, quizTotal = 0;
+
+document.querySelectorAll("#synModeSeg button").forEach(b => {
+  b.onclick = () => {
+    synMode = b.dataset.mode;
+    document.querySelectorAll("#synModeSeg button").forEach(x => x.classList.toggle("active", x === b));
+    if (synMode === "quiz" && !quizCurrent) startSynQuiz();
+    renderSyn();
+  };
+});
+document.getElementById("synOnlyTodo").onchange = renderSyn;
+document.getElementById("synRevealAllBtn").onclick = () => {
+  synRevealAll = !synRevealAll;
+  document.getElementById("synRevealAllBtn").textContent = synRevealAll ? "全部收起" : "全部展开";
+  renderSyn();
+};
+
+function renderSyn() {
+  const listEl = document.getElementById("synListView");
+  const quizEl = document.getElementById("synQuizView");
+  const trapEl = document.getElementById("synTrapsView");
+  const rightTb = document.getElementById("synRightTools");
+
+  listEl.style.display = synMode === "list" ? "grid" : "none";
+  rightTb.style.display = synMode === "list" ? "flex" : "none";
+  quizEl.style.display = synMode === "quiz" ? "block" : "none";
+  trapEl.style.display = synMode === "traps" ? "block" : "none";
+
+  if (synMode === "list") {
+    const onlyTodo = document.getElementById("synOnlyTodo").checked;
+    const items = SYNS.filter(s => !onlyTodo || !doneSet.has(s.id));
+    if (!items.length) {
+      listEl.innerHTML = `<div class="card card-compact" style="grid-column:1/-1; text-align:center; color:var(--green);">46 组真题同义替换已全部掌握！</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(s => {
+      const isDone = doneSet.has(s.id);
+      return `
+        <div class="v-item ${isDone ? "done" : ""}" data-id="${s.id}">
+          <button class="chk-btn" title="标记已掌握">✓</button>
+          <div class="v-main">
+            <div class="v-top">
+              <span class="v-word" style="font-size:14.5px;">${s.a}</span>
+              <button class="spk-btn" data-spk="${s.a}" title="朗读">🔊</button>
+              <span class="v-tag">${s.yr}</span>
+            </div>
+            <div class="v-mask-box ${synRevealAll ? "open" : ""}">
+              ${synRevealAll
+                ? `<div class="v-cn" style="color:var(--amber);">→ ${s.b}</div><div class="v-colloc">${s.cn}</div>`
+                : `<span class="hidden-hint">点开看正确选项改写</span>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    listEl.querySelectorAll(".v-item").forEach(el => {
+      const id = el.dataset.id;
+      const item = SYNS.find(x => x.id === id);
+      el.querySelector(".chk-btn").onclick = () => { toggleDone(id); renderSyn(); };
+      el.querySelector(".spk-btn").onclick = e => { e.stopPropagation(); speak(item.a, e.currentTarget); };
+      const box = el.querySelector(".v-mask-box");
+      const flip = () => {
+        const op = box.classList.toggle("open");
+        box.innerHTML = op
+          ? `<div class="v-cn" style="color:var(--amber);">→ ${item.b}</div><div class="v-colloc">${item.cn}</div>`
+          : `<span class="hidden-hint">点开看正确选项改写</span>`;
+      };
+      box.onclick = flip;
+      el.querySelector(".v-word").onclick = flip;
+    });
+  } else if (synMode === "quiz") {
+    renderSynQuiz();
+  }
+}
+
+function startSynQuiz() {
+  const pool = synQuizOnlyTodo ? SYNS.filter(s => !doneSet.has(s.id)) : SYNS;
+  quizQueue = [...pool].sort(() => Math.random() - 0.5);
+  quizRight = 0; quizTotal = 0;
+  nextSynQuiz();
+}
+
+function nextSynQuiz() {
+  if (!quizQueue.length) {
+    quizCurrent = null;
+    renderSynQuiz();
+    return;
+  }
+  const target = quizQueue.shift();
+  const distractors = SYNS.filter(s => s.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  const opts = [target, ...distractors].sort(() => Math.random() - 0.5);
+  quizCurrent = { target, opts };
+  quizAnswered = false;
+  renderSynQuiz();
+}
+
+function renderSynQuiz() {
+  const wrap = document.getElementById("synQuizView");
+  if (!quizCurrent) {
+    wrap.innerHTML = `
+      <div class="quiz-card" style="text-align:center;">
+        <div style="font-size:20px; font-weight:700; color:var(--navy);">${quizTotal ? "本轮同义替换速测完成" : "当前筛选下已全部掌握"}</div>
+        ${quizTotal ? `<div style="margin-top:8px; color:var(--ink-2);">正确率：<strong>${quizRight} / ${quizTotal}</strong>（${Math.round(quizRight/quizTotal*100)}%）</div>` : ""}
+        <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-outline" id="quizAllBtn">测试全部 46 组</button>
+          <button class="btn-primary" id="quizAgainBtn">再来一轮</button>
+        </div>
+      </div>`;
+    document.getElementById("quizAllBtn").onclick = () => { synQuizOnlyTodo = false; startSynQuiz(); };
+    document.getElementById("quizAgainBtn").onclick = () => startSynQuiz();
+    return;
+  }
+  const { target, opts } = quizCurrent;
+  const promptText = synQuizDir === "a2b" ? target.a : target.b;
+  const promptRole = synQuizDir === "a2b" ? `真题原文（${target.yr}）→ 选正确改写` : `正确选项（${target.yr}）→ 反推原文`;
+
+  wrap.innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-top-row">
+        <span>${promptRole}</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn-ghost" id="quizDirBtn">${synQuizDir === "a2b" ? "⇄ 反向测" : "⇄ 正向测"}</button>
+          <button class="btn-ghost" id="quizTodoBtn">${synQuizOnlyTodo ? "✓ 仅未掌握" : "全部 46 组"}</button>
+        </div>
+      </div>
+      <div id="quizStats" style="font-size:12px; color:var(--ink-3); margin-bottom:8px;">
+        答对 <strong>${quizRight}</strong> / ${quizTotal} · 本轮剩余 ${quizQueue.length + 1} 题
+      </div>
+      <div class="quiz-prompt-wrap">
+        <div class="quiz-prompt">${promptText}</div>
+        <button class="spk-btn" id="quizSpk" title="朗读">🔊</button>
+      </div>
+      <div class="quiz-opts">
+        ${opts.map((o, idx) => {
+          const optText = synQuizDir === "a2b" ? o.b : o.a;
+          const pairText = synQuizDir === "a2b" ? `原文：${o.a}` : `选项：${o.b}`;
+          return `
+          <button class="quiz-opt" data-oid="${o.id}">
+            <span class="num">${idx + 1}</span>
+            <div class="quiz-opt-body">
+              <div class="quiz-opt-main">${optText}</div>
+              <div class="quiz-opt-explain">
+                <strong>${o.cn}</strong>
+                <span class="quiz-opt-pair">· ${pairText}（${o.yr}）</span>
+              </div>
+            </div>
+          </button>`;
+        }).join("")}
+      </div>
+      <div class="quiz-feedback" id="quizFb"></div>
+      <div class="kbd-hint">快捷键：<kbd>1</kbd>–<kbd>4</kbd> 选择 · <kbd>Enter</kbd> 下一题</div>
+    </div>
+  `;
+  document.getElementById("quizSpk").onclick = e => speak(promptText, e.currentTarget);
+  document.getElementById("quizDirBtn").onclick = () => {
+    synQuizDir = synQuizDir === "a2b" ? "b2a" : "a2b";
+    startSynQuiz();
+  };
+  document.getElementById("quizTodoBtn").onclick = () => {
+    synQuizOnlyTodo = !synQuizOnlyTodo;
+    startSynQuiz();
+  };
+  wrap.querySelectorAll(".quiz-opt").forEach(btn => {
+    btn.onclick = () => answerSynQuiz(btn.dataset.oid);
+  });
+}
+
+function answerSynQuiz(oid) {
+  if (quizAnswered || !quizCurrent) return;
+  quizAnswered = true;
+  quizTotal++;
+  const { target } = quizCurrent;
+  const isOk = oid === target.id;
+  if (isOk) {
+    quizRight++;
+    doneSet.add(target.id);
+    saveDone();
+  } else {
+    doneSet.delete(target.id);
+    saveDone();
+    quizQueue.splice(Math.min(3, quizQueue.length), 0, target);
+  }
+  // Reveal meanings & pairs for ALL 4 options!
+  document.querySelectorAll("#synQuizView .quiz-opt").forEach(b => {
+    b.disabled = true;
+    b.classList.add("answered");
+    if (b.dataset.oid === target.id) {
+      b.classList.add("correct");
+      b.querySelector(".num").textContent = "✓";
+    } else if (b.dataset.oid === oid && !isOk) {
+      b.classList.add("wrong");
+      b.querySelector(".num").textContent = "✕";
+    } else {
+      b.classList.add("muted-after");
+    }
+  });
+  const fb = document.getElementById("quizFb");
+  const stats = document.getElementById("quizStats");
+  if (stats) stats.innerHTML = `答对 <strong>${quizRight}</strong> / ${quizTotal} · 本轮剩余 ${quizQueue.length} 题`;
+  fb.classList.add("show");
+  fb.innerHTML = `
+    <span>${isOk ? "回答正确 ✓（已展开全部 4 项词义对照）" : "选错了，已放回队列稍后重测（4 项含义已展开）"}</span>
+    <button class="btn-primary" id="quizNextBtn">下一题</button>
+  `;
+  document.getElementById("quizNextBtn").onclick = nextSynQuiz;
+}
+
+// ==================== TAB 4: TRANSLATION ====================
+const TRANS_CATS = ["全部", "科技工程", "经济民生", "文化美德"];
+let transCat = "全部";
+let transMode = "list";
+let transRevealAll = false;
+let typeQueue = [];
+let typeCur = null;
+
+const tcWrap = document.getElementById("transCatPills");
+TRANS_CATS.forEach(c => {
+  const btn = document.createElement("button");
+  btn.className = "pill" + (c === "全部" ? " active" : "");
+  const cnt = c === "全部" ? TRANS.length : TRANS.filter(t => t.c === c).length;
+  btn.textContent = `${c} ${cnt}`;
+  btn.onclick = () => {
+    transCat = c;
+    tcWrap.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === btn));
+    if (transMode === "type") initTypeDrill();
+    renderTrans();
+  };
+  tcWrap.appendChild(btn);
+});
+
+document.getElementById("transOnlyTodo").onchange = renderTrans;
+document.getElementById("transRevealAllBtn").onclick = () => {
+  transRevealAll = !transRevealAll;
+  document.getElementById("transRevealAllBtn").textContent = transRevealAll ? "全部收起" : "全部展开";
+  renderTrans();
+};
+document.querySelectorAll("#transModeSeg button").forEach(b => {
+  b.onclick = () => {
+    transMode = b.dataset.mode;
+    document.querySelectorAll("#transModeSeg button").forEach(x => x.classList.toggle("active", x === b));
+    if (transMode === "type") initTypeDrill();
+    renderTrans();
+  };
+});
+
+function getFilteredTrans() {
+  const onlyTodo = document.getElementById("transOnlyTodo").checked;
+  return TRANS.filter(t => (transCat === "全部" || t.c === transCat) && (!onlyTodo || !doneSet.has(t.id)));
+}
+
+function initTypeDrill() {
+  const pool = TRANS.filter(t => transCat === "全部" || t.c === transCat);
+  typeQueue = [...pool].sort(() => Math.random() - 0.5);
+  typeCur = typeQueue.shift() || null;
+}
+
+function renderTrans() {
+  const listEl = document.getElementById("transListView");
+  const listBar = document.getElementById("transListBar");
+  const typeEl = document.getElementById("transTypeView");
+  const frameEl = document.getElementById("transFramesView");
+
+  listEl.style.display = transMode === "list" ? "grid" : "none";
+  listBar.style.display = transMode === "list" ? "flex" : "none";
+  typeEl.style.display = transMode === "type" ? "block" : "none";
+  frameEl.style.display = transMode === "frames" ? "block" : "none";
+
+  if (transMode === "list") {
+    const items = getFilteredTrans();
+    if (!items.length) {
+      listEl.innerHTML = `<div class="card card-compact" style="grid-column:1/-1; text-align:center; color:var(--green);">本组翻译词块已全部掌握！</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(t => {
+      const isDone = doneSet.has(t.id);
+      return `
+        <div class="v-item ${isDone ? "done" : ""}" data-id="${t.id}">
+          <button class="chk-btn" title="标记已会拼写">✓</button>
+          <div class="v-main">
+            <div class="v-top">
+              <span class="v-word" style="font-size:15px;">${t.cn}</span>
+              <span class="v-tag">${t.c}</span>
+            </div>
+            <div class="v-mask-box ${transRevealAll ? "open" : ""}">
+              ${transRevealAll
+                ? `<div class="v-cn" style="font-family:Georgia,serif; font-size:15px; display:flex; align-items:center; justify-content:space-between; gap:8px;"><span>${t.en}</span><button class="spk-btn" data-spk="${t.en}">🔊</button></div>`
+                : `<span class="hidden-hint">点开看英文词块</span>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    listEl.querySelectorAll(".v-item").forEach(el => {
+      const id = el.dataset.id;
+      const item = TRANS.find(x => x.id === id);
+      el.querySelector(".chk-btn").onclick = () => { toggleDone(id); renderTrans(); };
+      const bindSpk = scope => scope.querySelectorAll(".spk-btn").forEach(sb => {
+        sb.onclick = e => { e.stopPropagation(); speak(sb.dataset.spk, sb); };
+      });
+      bindSpk(el);
+      const box = el.querySelector(".v-mask-box");
+      const flip = () => {
+        const op = box.classList.toggle("open");
+        box.innerHTML = op
+          ? `<div class="v-cn" style="font-family:Georgia,serif; font-size:15px; display:flex; align-items:center; justify-content:space-between; gap:8px;"><span>${item.en}</span><button class="spk-btn" data-spk="${item.en}">🔊</button></div>`
+          : `<span class="hidden-hint">点开看英文词块</span>`;
+        if (op) bindSpk(box);
+      };
+      box.onclick = flip;
+      el.querySelector(".v-word").onclick = flip;
+    });
+  } else if (transMode === "type") {
+    renderTypeDrill();
+  } else {
+    frameEl.innerHTML = `
+      <div class="card card-compact">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+          <h3 style="font-size:15.5px; color:var(--navy);">6 个翻译高频主干句型</h3>
+          <span style="font-size:12px; color:var(--ink-3);">先脑中组句，再点灰框核对</span>
+        </div>
+        ${TRANS_FRAMES.map(f => `
+          <div style="padding:10px 0; border-bottom:1px solid #F1F5F9;">
+            <div style="font-weight:600; font-size:14px; color:var(--ink); margin-bottom:6px;">${f.cn}</div>
+            <div class="v-mask-box frame-mask" data-en="${f.en.replace(/"/g, '&quot;')}">
+              <span class="hidden-hint">点击核对参考英文</span>
+            </div>
+          </div>
+        `).join("")}
+        <div style="margin-top:14px; padding:10px 14px; background:var(--amber-soft); border-radius:8px; font-size:13px; color:var(--amber);">
+          <strong>忘词保命法：</strong>不会翻的专有词直接说人话——远程医疗 → <code>medical care from far places</code>；长者食堂 → <code>dining halls for old people</code>；光盘行动 → <code>the campaign to finish all food on one's plate</code>。
+        </div>
+      </div>
+    `;
+    frameEl.querySelectorAll(".frame-mask").forEach(box => {
+      box.onclick = () => {
+        const op = box.classList.toggle("open");
+        box.innerHTML = op
+          ? `<div style="font-family:Georgia,serif; font-size:14.5px; color:var(--navy);">${box.dataset.en}</div>`
+          : `<span class="hidden-hint">点击核对参考英文</span>`;
+      };
+    });
+  }
+}
+
+function makeFirstLetterHint(en) {
+  return en.split(" ").map(tok => {
+    if (tok.length <= 2 || tok === "/" || tok === "...") return tok;
+    return tok[0] + "_".repeat(Math.min(tok.length - 1, 6));
+  }).join(" ");
+}
+
+function renderTypeDrill() {
+  const wrap = document.getElementById("transTypeView");
+  if (!typeCur) {
+    wrap.innerHTML = `
+      <div class="quiz-card" style="text-align:center;">
+        <div style="font-size:19px; font-weight:700; color:var(--green);">本组翻译词块拼写自测已完成</div>
+        <button class="btn-primary" style="margin-top:14px;" id="typeRestart">重新洗牌默写</button>
+      </div>`;
+    document.getElementById("typeRestart").onclick = () => { initTypeDrill(); renderTypeDrill(); };
+    return;
+  }
+  wrap.innerHTML = `
+    <div class="quiz-card">
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-3);">
+        <span>看中文默写英文（${typeCur.c}）</span>
+        <span>剩余 ${typeQueue.length + 1} 题</span>
+      </div>
+      <div style="font-size:23px; font-weight:700; color:var(--navy); margin-top:10px;">${typeCur.cn}</div>
+      <input type="text" id="typeBox" class="type-input" placeholder="输入英文词块..." autocomplete="off" autocapitalize="none" spellcheck="false" />
+      <div id="typeHintBox" class="type-hint-box"></div>
+      <div id="typeRes" class="type-res"></div>
+      <div style="margin-top:14px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px;">
+          <button class="btn-outline" id="typeHintBtn">首字母提示</button>
+          <button class="btn-outline" id="typeShowAns">直接看答案</button>
+        </div>
+        <button class="btn-primary" id="typeCheckBtn">核对</button>
+      </div>
+    </div>
+  `;
+  const inp = document.getElementById("typeBox");
+  const res = document.getElementById("typeRes");
+  const hintBox = document.getElementById("typeHintBox");
+  let checked = false;
+  if (window.innerWidth > 720) inp.focus();
+
+  function norm(s) { return s.toLowerCase().trim().replace(/[-–—]/g, " ").replace(/\s+/g, " "); }
+  function check() {
+    if (checked) { typeCur = typeQueue.shift() || null; renderTypeDrill(); return; }
+    const val = norm(inp.value);
+    const accepts = [typeCur.en, ...(typeCur.alt || [])].map(norm);
+    const ok = val.length > 0 && accepts.includes(val);
+    checked = true;
+    if (ok) {
+      doneSet.add(typeCur.id); saveDone();
+      res.className = "type-res ok";
+      res.innerHTML = `拼写正确 ✓ · <strong>${typeCur.en}</strong>`;
+    } else {
+      res.className = "type-res bad";
+      res.innerHTML = `参考拼写：<strong>${typeCur.en}</strong>（已放回队列稍后重测）`;
+      typeQueue.splice(Math.min(3, typeQueue.length), 0, typeCur);
+    }
+    document.getElementById("typeCheckBtn").textContent = "下一题";
+  }
+  document.getElementById("typeHintBtn").onclick = () => {
+    hintBox.textContent = "首字母提示：" + makeFirstLetterHint(typeCur.en);
+    hintBox.classList.add("show");
+  };
+  document.getElementById("typeCheckBtn").onclick = check;
+  document.getElementById("typeShowAns").onclick = () => { if (!checked) { inp.value = ""; check(); } };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check(); } });
+}
+
+// ==================== TAB 5: TACTICS ====================
+let activeTactic = "listen";
+const tacPills = document.getElementById("tacticsPills");
+TACTICS.forEach(t => {
+  const btn = document.createElement("button");
+  btn.className = "pill" + (t.id === activeTactic ? " active" : "");
+  btn.textContent = t.label;
+  btn.onclick = () => {
+    activeTactic = t.id;
+    tacPills.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p === btn));
+    renderTactics();
+  };
+  tacPills.appendChild(btn);
+});
+
+function renderTactics() {
+  const t = TACTICS.find(x => x.id === activeTactic);
+  const wrap = document.getElementById("tacticsView");
+  wrap.innerHTML = `
+    <div class="card">
+      <div class="essay-meta" style="margin-bottom:14px;">
+        <h2>${t.title}</h2>
+        <span class="hint">极简实战步骤</span>
+      </div>
+      <div style="background:var(--amber-soft); border-left:3px solid #B45309; padding:11px 14px; border-radius:6px; font-size:13.8px; color:#7C2D12; margin-bottom:14px;">
+        <strong>核心焚诀：</strong>${t.mantra}
+      </div>
+      <div style="margin-bottom:18px;">
+        ${t.steps.map(s => `
+          <div class="tactic-step-row">
+            <strong style="color:var(--navy); font-size:13.5px;">${s[0]}</strong>
+            <div style="font-size:14px; color:var(--ink);">${s[1]}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div style="border-top:1px solid var(--border); padding-top:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:13.5px; font-weight:700; color:var(--navy);">考场秒杀快问自检</span>
+          <button class="btn-ghost" id="tacToggleAll">全部展开</button>
+        </div>
+        <div style="display:grid; gap:8px;">
+          ${t.qa.map((item, idx) => `
+            <div style="border:1px solid var(--border); border-radius:8px; padding:10px 13px; background:var(--surface-soft);">
+              <div style="font-size:13.8px; font-weight:600; color:var(--ink); margin-bottom:6px;">Q${idx+1}. ${item.q}</div>
+              <div class="v-mask-box tac-qa-mask" data-ans="${item.a.replace(/"/g, '&quot;')}">
+                <span class="hidden-hint">点击核对考场标准动作</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+  const masks = wrap.querySelectorAll(".tac-qa-mask");
+  const setMask = (box, open) => {
+    box.classList.toggle("open", open);
+    box.innerHTML = open
+      ? `<div style="font-size:13.6px; color:var(--navy); font-weight:500;">${box.dataset.ans}</div>`
+      : `<span class="hidden-hint">点击核对考场标准动作</span>`;
+  };
+  masks.forEach(box => { box.onclick = () => setMask(box, !box.classList.contains("open")); });
+  let allOpen = false;
+  document.getElementById("tacToggleAll").onclick = e => {
+    allOpen = !allOpen;
+    masks.forEach(b => setMask(b, allOpen));
+    e.currentTarget.textContent = allOpen ? "全部收起" : "全部展开";
+  };
+}
+
+// ==================== KEYBOARD SHORTCUTS (DESKTOP) ====================
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (activeTab === "essay" && essayMode === "cloze" && e.code === "Space") {
+    e.preventDefault();
+    revealNextCloze();
+  } else if (activeTab === "vocab" && vocabMode === "card") {
+    if (e.code === "Space") { e.preventDefault(); flashFlipped = !flashFlipped; renderFlashCard(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); flashAgain(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); flashKnow(); }
+  } else if (activeTab === "syn" && synMode === "quiz") {
+    if (!quizAnswered && ["1","2","3","4"].includes(e.key) && quizCurrent) {
+      const idx = Number(e.key) - 1;
+      if (quizCurrent.opts[idx]) answerSynQuiz(quizCurrent.opts[idx].id);
+    } else if (quizAnswered && e.key === "Enter") {
+      e.preventDefault();
+      nextSynQuiz();
+    }
+  }
+});
+
+// ==================== INIT ====================
+updateGlobalProgress();
+renderEssay();
+rebuildFlashQueue();
+renderVocab();
+renderSyn();
+renderTrans();
+renderTactics();
+</script>
+</body>
+</html>
