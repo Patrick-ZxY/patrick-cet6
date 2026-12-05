@@ -281,6 +281,42 @@ button, input, select {
 }
 .search-input:focus { border-color: var(--navy); }
 
+/* Module-scoped progress & reset bar */
+.mod-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.mod-status-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.mod-status strong { color: var(--navy); }
+.mini-track {
+  flex: 1;
+  max-width: 140px;
+  height: 4px;
+  background: #E5E7EB;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.mini-fill {
+  height: 100%;
+  background: var(--navy);
+  transition: width 0.25s;
+}
+
 /* ==================== CARDS ==================== */
 .card {
   background: var(--surface);
@@ -1067,10 +1103,6 @@ kbd {
       <button class="tab-btn" data-tab="trans">翻译词块</button>
       <button class="tab-btn" data-tab="tactics">考场焚诀</button>
     </nav>
-    <div class="progress-pill">
-      <span><span class="prog-label">已掌握 </span><strong id="globalDone">0</strong>/<span id="globalTotal">164</span></span>
-      <button class="btn-ghost" id="resetBtn" title="清空已掌握记录">重置</button>
-    </div>
   </div>
 </header>
 
@@ -1126,6 +1158,13 @@ kbd {
 
   <!-- ==================== TAB 2: 高频 76 词 ==================== -->
   <section id="tab-vocab" class="panel">
+    <div class="mod-status">
+      <div class="mod-status-left">
+        <span>高频词已掌握 <strong id="vocabDone">0</strong> / 76</span>
+        <div class="mini-track"><div class="mini-fill" id="vocabBar" style="width:0%"></div></div>
+      </div>
+      <button class="btn-ghost" id="resetVocabBtn">重置高频词</button>
+    </div>
     <div class="toolbar">
       <div class="pills" id="vocabGroupPills"></div>
       <div class="seg" id="vocabModeSeg">
@@ -1151,6 +1190,13 @@ kbd {
 
   <!-- ==================== TAB 3: 同义替换 46 组 ==================== -->
   <section id="tab-syn" class="panel">
+    <div class="mod-status">
+      <div class="mod-status-left">
+        <span>同义替换已掌握 <strong id="synDone">0</strong> / 46</span>
+        <div class="mini-track"><div class="mini-fill" id="synBar" style="width:0%"></div></div>
+      </div>
+      <button class="btn-ghost" id="resetSynBtn">重置同义替换</button>
+    </div>
     <div class="toolbar">
       <div class="seg" id="synModeSeg">
         <button class="active" data-mode="list">对照遮罩</button>
@@ -1191,6 +1237,13 @@ kbd {
 
   <!-- ==================== TAB 4: 翻译 42 词块 ==================== -->
   <section id="tab-trans" class="panel">
+    <div class="mod-status">
+      <div class="mod-status-left">
+        <span>翻译词块已掌握 <strong id="transDone">0</strong> / 42</span>
+        <div class="mini-track"><div class="mini-fill" id="transBar" style="width:0%"></div></div>
+      </div>
+      <button class="btn-ghost" id="resetTransBtn">重置翻译</button>
+    </div>
     <div class="toolbar">
       <div class="pills" id="transCatPills"></div>
       <div class="seg" id="transModeSeg">
@@ -1697,16 +1750,30 @@ let doneSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]"));
 
 function saveDone() {
   localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
-  updateGlobalProgress();
+  updateModuleProgress();
 }
 function toggleDone(id) {
   if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
   saveDone();
 }
-function updateGlobalProgress() {
-  const total = VOCAB.length + SYNS.length + TRANS.length;
-  document.getElementById("globalDone").textContent = doneSet.size;
-  document.getElementById("globalTotal").textContent = total;
+function updateModuleProgress() {
+  const vDone = VOCAB.filter(x => doneSet.has(x.id)).length;
+  const sDone = SYNS.filter(x => doneSet.has(x.id)).length;
+  const tDone = TRANS.filter(x => doneSet.has(x.id)).length;
+  document.getElementById("vocabDone").textContent = vDone;
+  document.getElementById("vocabBar").style.width = Math.round(vDone / VOCAB.length * 100) + "%";
+  document.getElementById("synDone").textContent = sDone;
+  document.getElementById("synBar").style.width = Math.round(sDone / SYNS.length * 100) + "%";
+  document.getElementById("transDone").textContent = tDone;
+  document.getElementById("transBar").style.width = Math.round(tDone / TRANS.length * 100) + "%";
+}
+
+function resetModule(items, label, afterFn) {
+  if (!confirm(`确定重置「${label}」的已掌握记录吗？（不影响其他板块）`)) return;
+  items.forEach(x => doneSet.delete(x.id));
+  saveDone();
+  afterFn();
+  showToast(`已重置${label}进度`);
 }
 
 (function setCountdown() {
@@ -1732,14 +1799,14 @@ document.querySelectorAll(".tab-btn, .bnav-btn").forEach(btn => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
 
-document.getElementById("resetBtn").addEventListener("click", () => {
-  if (!confirm("确定清空所有「已掌握」打卡记录吗？")) return;
-  doneSet.clear();
-  saveDone();
-  renderVocab();
-  renderSyn();
-  renderTrans();
-  showToast("已清空打卡进度");
+document.getElementById("resetVocabBtn").addEventListener("click", () => {
+  resetModule(VOCAB, "高频词", () => { rebuildFlashQueue(); renderVocab(); });
+});
+document.getElementById("resetSynBtn").addEventListener("click", () => {
+  resetModule(SYNS, "同义替换", () => { if (synMode === "quiz") startSynQuiz(); renderSyn(); });
+});
+document.getElementById("resetTransBtn").addEventListener("click", () => {
+  resetModule(TRANS, "翻译词块", () => { if (transMode === "type") initTypeDrill(); renderTrans(); });
 });
 
 // ==================== TAB 1: ESSAY ====================
@@ -2638,7 +2705,7 @@ document.addEventListener("keydown", e => {
 });
 
 // ==================== INIT ====================
-updateGlobalProgress();
+updateModuleProgress();
 renderEssay();
 rebuildFlashQueue();
 renderVocab();
